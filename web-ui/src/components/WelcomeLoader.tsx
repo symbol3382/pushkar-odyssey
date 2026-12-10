@@ -43,7 +43,7 @@ export function WelcomeLoader({ onDone }: WelcomeLoaderProps) {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="fixed inset-0 z-[100] overflow-hidden bg-maroon-deep"
+          className="fixed inset-0 z-[100] overflow-hidden bg-navy-deep"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.02 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -57,10 +57,10 @@ export function WelcomeLoader({ onDone }: WelcomeLoaderProps) {
             className="absolute inset-0 size-full object-cover object-center"
           />
 
-          <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center bg-gradient-to-t from-ink/55 to-transparent px-6 pt-16 pb-8 sm:pb-10">
+          <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center bg-gradient-to-t from-navy-deep/70 to-transparent px-6 pt-16 pb-8 sm:pb-10">
             <div className="h-1 w-48 overflow-hidden rounded-full bg-cream/25 sm:w-64">
               <motion.div
-                className="h-full rounded-full bg-gradient-to-r from-bhagwa via-gold to-bhagwa-light"
+                className="h-full rounded-full bg-gradient-to-r from-gold via-gold-hover to-sand"
                 style={{ width: progressWidth }}
               />
             </div>

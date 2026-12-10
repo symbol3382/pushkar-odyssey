@@ -120,7 +120,8 @@
     "bestsellersTitle": "Best sellers",
     "bestsellersBody": "Ittar, rose, rudraksha, boho garments, and help buying, selling, or investing in Pushkar property.",
     "bestsellersCta": "Shop & enquire",
-    "journeyStep": "Step {{step}}"
+    "journeyStep": "Step {{step}}",
+    "featuredTitle": "Featured experiences"
   },
   "works": {
     "eyebrow": "Our works",

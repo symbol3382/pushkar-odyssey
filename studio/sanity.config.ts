@@ -1,3 +1,4 @@
+import { colorInput } from "@sanity/color-input";
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
@@ -22,7 +23,7 @@ export default defineConfig({
   title: "Pushkar Odyssey",
   projectId,
   dataset,
-  plugins: [structureTool({ structure }), visionTool()],
+  plugins: [structureTool({ structure }), visionTool(), colorInput()],
   schema: { types: schemaTypes },
   document: {
     newDocumentOptions: (previous, context) =>

@@ -44,7 +44,7 @@ export function WorksPage() {
                   transition={{ delay: i * 0.06, duration: 0.5 }}
                   className="group overflow-hidden"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-gold/30">
                     {item.image && (
                       <img
                         src={item.image}
@@ -57,7 +57,7 @@ export function WorksPage() {
                     )}
                     <HeroScrim tone="card" />
                     {item.category && (
-                      <span className="absolute top-3 left-3 rounded-sm bg-cream/90 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-maroon uppercase">
+                      <span className="absolute top-3 left-3 rounded-pill border border-gold/40 bg-navy/75 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-gold uppercase">
                         {item.category}
                       </span>
                     )}
@@ -66,7 +66,7 @@ export function WorksPage() {
                       <h2 className="font-display text-2xl text-cream">{item.title}</h2>
                     </div>
                   </div>
-                  <p className="mt-3 text-sm text-ink-soft">{item.description}</p>
+                  <p className="mt-3 text-sm text-cream-muted">{item.description}</p>
                 </motion.article>
               ))}
             </div>
@@ -74,7 +74,7 @@ export function WorksPage() {
           <p className="mt-12 text-center">
             <Link
               to="/contact"
-              className="inline-flex rounded-sm bg-bhagwa px-6 py-3 text-sm font-medium text-cream hover:bg-bhagwa-light"
+              className="inline-flex rounded-button bg-gold px-6 py-3 text-sm font-medium text-ink hover:bg-gold-hover"
             >
               {t('actions.planVisit')}
             </Link>

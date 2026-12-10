@@ -76,29 +76,29 @@ export function ContactPage() {
       />
       <div className="mx-auto grid max-w-page gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8">
         <div>
-          <h2 className="font-display text-2xl text-ink">{t('pages.directLines')}</h2>
+          <h2 className="font-display text-2xl text-cream">{t('pages.directLines')}</h2>
           <QueryStatus query={siteQuery}>
             <ul className="mt-6 space-y-4 text-sm">
               {site?.contact.phone && (
                 <li>
-                  <p className="text-xs tracking-wider text-bhagwa uppercase">
+                  <p className="text-xs tracking-wider text-gold uppercase">
                     {t('pages.whatsappPhone')}
                   </p>
                   {call ? (
-                    <a href={call} className="mt-1 block text-lg text-ink hover:text-bhagwa">
+                    <a href={call} className="mt-1 block text-lg text-cream hover:text-gold">
                       {site.contact.phone}
                     </a>
                   ) : (
-                    <p className="mt-1 text-lg text-ink">{site.contact.phone}</p>
+                    <p className="mt-1 text-lg text-cream">{site.contact.phone}</p>
                   )}
                 </li>
               )}
               {site?.contact.email && (
                 <li>
-                  <p className="text-xs tracking-wider text-bhagwa uppercase">{t('pages.email')}</p>
+                  <p className="text-xs tracking-wider text-gold uppercase">{t('pages.email')}</p>
                   <a
                     href={`mailto:${site.contact.email}`}
-                    className="mt-1 block text-ink hover:text-bhagwa"
+                    className="mt-1 block text-cream hover:text-gold"
                   >
                     {site.contact.email}
                   </a>
@@ -106,16 +106,16 @@ export function ContactPage() {
               )}
               {site?.contact.address && (
                 <li>
-                  <p className="text-xs tracking-wider text-bhagwa uppercase">
+                  <p className="text-xs tracking-wider text-gold uppercase">
                     {t('pages.address')}
                   </p>
-                  <p className="mt-1 text-ink-soft">{site.contact.address}</p>
+                  <p className="mt-1 text-cream-muted">{site.contact.address}</p>
                   {site.contact.mapUrl && (
                     <a
                       href={site.contact.mapUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 inline-block text-bhagwa hover:underline"
+                      className="mt-2 inline-block text-gold hover:underline"
                     >
                       {t('actions.openMap')}
                     </a>
@@ -128,9 +128,9 @@ export function ContactPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="rounded-sm border border-bhagwa/15 bg-sand/30 p-6 sm:p-8"
+          className="rounded-card border border-gold/30 bg-surface/60 p-6 sm:p-8"
         >
-          <p className="text-sm text-ink-soft">{t('contact.formIntro', { ns: 'content' })}</p>
+          <p className="text-sm text-cream-muted">{t('contact.formIntro', { ns: 'content' })}</p>
           <div className="mt-6 space-y-4">
             <Field label={t('pages.yourName')}>
               <input
@@ -138,7 +138,7 @@ export function ContactPage() {
                 onChange={(event) => {
                   setName(event.target.value);
                 }}
-                className="mt-1.5 w-full rounded-sm border border-bhagwa/25 bg-cream px-3 py-2.5 text-sm text-ink focus-visible:outline-bhagwa"
+                className="mt-1.5 w-full rounded-card border border-gold/40 bg-navy-deep px-3 py-2.5 text-sm text-cream focus-visible:outline-gold"
                 placeholder={t('pages.namePlaceholder')}
                 autoComplete="name"
               />
@@ -149,7 +149,7 @@ export function ContactPage() {
                 onChange={(event) => {
                   setInterest(event.target.value);
                 }}
-                className="mt-1.5 w-full rounded-sm border border-bhagwa/25 bg-cream px-3 py-2.5 text-sm text-ink focus-visible:outline-bhagwa"
+                className="mt-1.5 w-full rounded-card border border-gold/40 bg-navy-deep px-3 py-2.5 text-sm text-cream focus-visible:outline-gold"
               >
                 {interestOptions.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -165,7 +165,7 @@ export function ContactPage() {
                   onChange={(event) => {
                     setDates(event.target.value);
                   }}
-                  className="mt-1.5 w-full rounded-sm border border-bhagwa/25 bg-cream px-3 py-2.5 text-sm text-ink focus-visible:outline-bhagwa"
+                  className="mt-1.5 w-full rounded-card border border-gold/40 bg-navy-deep px-3 py-2.5 text-sm text-cream focus-visible:outline-gold"
                   placeholder={t('pages.datesPlaceholder')}
                 />
               </Field>
@@ -175,7 +175,7 @@ export function ContactPage() {
                   onChange={(event) => {
                     setGuests(event.target.value);
                   }}
-                  className="mt-1.5 w-full rounded-sm border border-bhagwa/25 bg-cream px-3 py-2.5 text-sm text-ink focus-visible:outline-bhagwa"
+                  className="mt-1.5 w-full rounded-card border border-gold/40 bg-navy-deep px-3 py-2.5 text-sm text-cream focus-visible:outline-gold"
                   placeholder={t('pages.guestsPlaceholder')}
                 />
               </Field>
@@ -186,37 +186,37 @@ export function ContactPage() {
                 onChange={(event) => {
                   setMessage(event.target.value);
                 }}
-                className="mt-1.5 min-h-28 w-full resize-y rounded-sm border border-bhagwa/25 bg-cream px-3 py-2.5 text-sm text-ink focus-visible:outline-bhagwa"
+                className="mt-1.5 min-h-28 w-full resize-y rounded-card border border-gold/40 bg-navy-deep px-3 py-2.5 text-sm text-cream focus-visible:outline-gold"
                 placeholder={t('pages.messagePlaceholder')}
               />
             </Field>
           </div>
           {formError && (
-            <p className="mt-4 text-sm text-maroon" role="alert">
+            <p className="mt-4 text-sm text-gold" role="alert">
               {formError}
             </p>
           )}
           <button
             type="submit"
-            className="mt-6 w-full rounded-sm bg-bhagwa py-3 text-sm font-medium text-cream transition hover:bg-bhagwa-light"
+            className="mt-6 w-full rounded-button bg-gold py-3 text-sm font-medium text-ink transition hover:bg-gold-hover"
           >
             {t('actions.continueWhatsApp')}
           </button>
-          <p className="mt-3 text-xs text-ink-soft">{t('booking.notConfirmed')}</p>
+          <p className="mt-3 text-xs text-cream-muted">{t('booking.notConfirmed')}</p>
         </form>
       </div>
       <QueryStatus query={faqs}>
         {faqs.data && faqs.data.length > 0 && (
           <section className="mx-auto max-w-3xl px-4 pb-16 sm:px-6">
-            <h2 className="font-display text-3xl text-ink">{t('pages.faqTitle')}</h2>
+            <h2 className="font-display text-3xl text-cream">{t('pages.faqTitle')}</h2>
             <div className="mt-6 space-y-3">
               {faqs.data.map((item) => (
                 <details
                   key={item.id}
-                  className="rounded-sm border border-bhagwa/15 bg-sand/30 p-4"
+                  className="rounded-card border border-gold/30 bg-surface/60 p-4"
                 >
-                  <summary className="cursor-pointer font-medium text-ink">{item.question}</summary>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">{item.answer}</p>
+                  <summary className="cursor-pointer font-medium text-cream">{item.question}</summary>
+                  <p className="mt-3 text-sm leading-relaxed text-cream-muted">{item.answer}</p>
                 </details>
               ))}
             </div>
@@ -229,7 +229,7 @@ export function ContactPage() {
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <label className="block text-xs font-semibold tracking-wider text-maroon uppercase">
+    <label className="block text-xs font-semibold tracking-wider text-gold uppercase">
       {label}
       {children}
     </label>

@@ -142,6 +142,36 @@ export interface RawFaq {
   answer?: LocaleString | null;
 }
 
+export interface RawThemeColor {
+  hex?: string | null;
+}
+
+export interface RawThemeValues {
+  page?: RawThemeColor | string | null;
+  pageDeep?: RawThemeColor | string | null;
+  surface?: RawThemeColor | string | null;
+  gold?: RawThemeColor | string | null;
+  goldHover?: RawThemeColor | string | null;
+  cream?: RawThemeColor | string | null;
+  creamMuted?: RawThemeColor | string | null;
+  sand?: RawThemeColor | string | null;
+  ink?: RawThemeColor | string | null;
+  border?: RawThemeColor | string | null;
+  header?: RawThemeColor | string | null;
+  footer?: RawThemeColor | string | null;
+  fontSans?: string | null;
+  fontDisplay?: string | null;
+  fontScript?: string | null;
+  fontStylesheetUrl?: string | null;
+  radiusCard?: string | null;
+  radiusButton?: string | null;
+  radiusPill?: string | null;
+}
+
+export interface RawAppTheme {
+  values?: RawThemeValues | null;
+}
+
 export interface RawPage {
   _id: string;
   slug?: string | null;

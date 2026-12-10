@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { HiMiniArrowRight } from 'react-icons/hi2';
 import { HeroScrim } from './HeroScrim';
 
 interface PackageCardProps {
@@ -33,27 +34,34 @@ export function PackageCard({
       transition={{ duration: 0.55, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
     >
       <Link to={to} className="group block">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
-          <img
-            src={image}
-            alt={imageAlt}
-            srcSet={imageSrcSet}
-            sizes={imageSrcSet ? '(min-width: 1024px) 33vw, 100vw' : undefined}
-            className="size-full object-cover transition duration-700 ease-out group-hover:scale-105"
-            loading="lazy"
-          />
+        <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-gold/45">
+          {image ? (
+            <img
+              src={image}
+              alt={imageAlt}
+              srcSet={imageSrcSet}
+              sizes={imageSrcSet ? '(min-width: 1024px) 33vw, 100vw' : undefined}
+              className="size-full object-cover transition duration-700 ease-out group-hover:scale-105"
+              loading="lazy"
+            />
+          ) : (
+            <div className="size-full bg-surface" />
+          )}
           <HeroScrim tone="card" />
           {meta && (
-            <span className="absolute left-3 top-3 rounded-sm bg-cream/90 px-2 py-1 text-xs font-medium text-maroon">
+            <span className="absolute top-3 left-3 rounded-pill border border-gold/40 bg-navy/75 px-2.5 py-1 text-xs font-medium text-gold">
               {meta}
             </span>
           )}
-          <p className="text-shadow-hero absolute bottom-3 left-3 right-3 font-display text-2xl text-cream">
+          <p className="text-shadow-hero absolute right-14 bottom-4 left-4 font-display text-2xl text-cream">
             {title}
           </p>
+          <span className="absolute right-3 bottom-3 inline-flex size-9 items-center justify-center rounded-pill bg-gold text-ink transition group-hover:bg-gold-hover">
+            <HiMiniArrowRight className="size-4" aria-hidden />
+          </span>
         </div>
-        <p className="mt-3 text-sm leading-relaxed text-ink-soft">{summary}</p>
-        {priceLabel ? <p className="mt-2 text-sm font-medium text-bhagwa">{priceLabel}</p> : null}
+        <p className="mt-3 text-sm leading-relaxed text-cream-muted">{summary}</p>
+        {priceLabel ? <p className="mt-2 text-sm font-medium text-gold">{priceLabel}</p> : null}
       </Link>
     </motion.article>
   );

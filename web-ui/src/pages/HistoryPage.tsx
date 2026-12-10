@@ -34,7 +34,7 @@ export function HistoryPage() {
               {page.blocks.length === 0 ? (
                 <EmptyCatalog message={t('pages.emptyHistory')} />
               ) : (
-                <ol className="relative space-y-0 border-l border-bhagwa/30 pl-8">
+                <ol className="relative space-y-0 border-l border-gold/40 pl-8">
                   {page.blocks.map((block, i) => (
                     <motion.li
                       key={block.id}
@@ -44,14 +44,14 @@ export function HistoryPage() {
                       transition={{ delay: i * 0.08, duration: 0.5 }}
                       className="relative pb-12 last:pb-0"
                     >
-                      <span className="absolute top-1 -left-[2.4rem] size-3 rounded-full border-2 border-cream bg-bhagwa shadow" />
-                      <p className="text-xs font-semibold tracking-[0.2em] text-bhagwa uppercase">
+                      <span className="absolute top-1 -left-[2.4rem] size-3 rounded-full border-2 border-navy bg-gold shadow" />
+                      <p className="text-xs font-semibold tracking-[0.2em] text-gold uppercase">
                         {block.year}
                       </p>
-                      <h2 className="mt-2 font-display text-2xl text-ink sm:text-3xl">
+                      <h2 className="mt-2 font-display text-2xl text-cream sm:text-3xl">
                         {block.title}
                       </h2>
-                      <p className="mt-3 leading-relaxed text-ink-soft">{block.body}</p>
+                      <p className="mt-3 leading-relaxed text-cream-muted">{block.body}</p>
                     </motion.li>
                   ))}
                 </ol>

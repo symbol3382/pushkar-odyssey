@@ -41,7 +41,7 @@ export function BookCTA({ type, title, slug, className = '', compact = false }: 
           href={wa}
           target="_blank"
           rel="noopener noreferrer"
-          className={`inline-flex items-center justify-center gap-2 rounded-sm bg-bhagwa font-medium text-cream shadow-md shadow-bhagwa/25 transition hover:bg-bhagwa-light active:scale-[0.98] ${compact ? 'px-4 py-2 text-sm' : 'px-6 py-3 text-base'}`}
+          className={`inline-flex items-center justify-center gap-2 rounded-button bg-gold font-medium text-ink transition hover:bg-gold-hover active:scale-[0.98] ${compact ? 'px-4 py-2 text-sm' : 'px-6 py-3 text-base'}`}
         >
           <WhatsAppIcon className={compact ? 'size-4' : 'size-5'} />
           {t('actions.bookWhatsApp')}
@@ -50,7 +50,7 @@ export function BookCTA({ type, title, slug, className = '', compact = false }: 
       {call && (
         <a
           href={call}
-          className={`inline-flex items-center justify-center gap-2 rounded-sm border border-maroon/30 bg-cream/80 font-medium text-maroon transition hover:border-maroon hover:bg-sand ${compact ? 'px-4 py-2 text-sm' : 'px-6 py-3 text-base'}`}
+          className={`inline-flex items-center justify-center gap-2 rounded-button border border-gold/40 bg-navy/40 font-medium text-cream transition hover:border-gold hover:bg-surface ${compact ? 'px-4 py-2 text-sm' : 'px-6 py-3 text-base'}`}
         >
           <PhoneIcon className={compact ? 'size-4' : 'size-5'} />
           {t('actions.call')}

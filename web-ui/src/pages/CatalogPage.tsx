@@ -69,9 +69,9 @@ export function CatalogPage({ catalogId }: { catalogId: CatalogId }) {
               ))}
             </div>
           )}
-          <p className="mt-10 text-center text-sm text-ink-soft">
+          <p className="mt-10 text-center text-sm text-cream-muted">
             {t('actions.lookingCustom')}{' '}
-            <Link to="/contact" className="font-medium text-bhagwa hover:underline">
+            <Link to="/contact" className="font-medium text-gold hover:underline">
               {t('actions.messageUs')}
             </Link>
           </p>

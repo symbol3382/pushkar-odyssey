@@ -13,19 +13,8 @@ export function Header() {
   const { t } = useTranslation('common');
   const siteQuery = useLocalizedSite();
   const site = siteQuery.data;
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [exploreOpen, setExploreOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-    };
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -35,8 +24,8 @@ export function Header() {
   }, [open]);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `inline-flex items-center gap-1.5 text-sm font-semibold tracking-wide transition ${
-      isActive ? 'text-bhagwa' : 'text-ink-soft hover:text-bhagwa'
+    `inline-flex items-center gap-1.5 rounded-pill px-3.5 py-2 text-sm font-semibold tracking-wide transition ${
+      isActive ? 'bg-gold text-ink' : 'text-cream hover:text-gold'
     }`;
 
   return (
@@ -44,9 +33,7 @@ export function Header() {
       initial={{ y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed inset-x-0 top-0 z-50 border-b border-bhagwa/10 bg-cream/55 backdrop-blur-md transition-shadow duration-300 ${
-        scrolled || open ? 'bg-cream/70 shadow-sm' : ''
-      }`}
+      className="fixed inset-x-0 top-0 z-50 border-b border-gold/30 bg-header"
     >
       <div className="flex w-full items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         <Link
@@ -61,12 +48,12 @@ export function Header() {
             alt={site?.brandName ?? 'Pushkar Odyssey'}
             className="size-11 shrink-0 object-contain"
           />
-          <span className="hidden truncate font-brand text-[1.65rem] font-bold leading-none tracking-[0.04em] text-maroon transition group-hover:text-bhagwa lg:inline lg:text-[1.85rem]">
+          <span className="hidden truncate font-display text-[1.65rem] leading-none font-semibold tracking-[0.04em] text-cream transition group-hover:text-gold lg:inline lg:text-[1.85rem]">
             {site?.brandName}
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
           {nav.primary.map((item) => (
             <NavLink key={item.to} to={item.to} className={linkClass} end={item.to === '/'}>
               <NavItemIcon path={item.to} className="size-4 shrink-0" />
@@ -84,7 +71,7 @@ export function Header() {
           >
             <button
               type="button"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold tracking-wide text-ink-soft transition hover:text-bhagwa"
+              className="inline-flex items-center gap-1.5 rounded-pill px-3.5 py-2 text-sm font-semibold tracking-wide text-cream transition hover:text-gold"
               aria-expanded={exploreOpen}
             >
               <ExploreIcon className="size-4 shrink-0" aria-hidden />
@@ -100,12 +87,12 @@ export function Header() {
                   transition={{ duration: 0.2 }}
                   className="absolute right-0 top-full pt-2"
                 >
-                  <div className="max-h-[70vh] min-w-56 overflow-y-auto rounded-sm border border-bhagwa/15 bg-cream shadow-lg shadow-ink/10">
+                  <div className="max-h-[70vh] min-w-56 overflow-y-auto rounded-card border border-gold/30 bg-surface shadow-lg shadow-navy-deep/40">
                     {nav.explore.map((item) => (
                       <Link
                         key={item.to}
                         to={item.to}
-                        className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-ink-soft transition hover:bg-sand hover:text-bhagwa"
+                        className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-cream transition hover:bg-navy hover:text-gold"
                       >
                         <NavItemIcon path={item.to} className="size-4 shrink-0" />
                         {t(item.labelKey)}
@@ -119,7 +106,7 @@ export function Header() {
           <LanguageSwitcher />
           <Link
             to="/contact"
-            className="inline-flex items-center gap-1.5 rounded-sm bg-maroon px-4 py-2 text-sm font-semibold text-cream transition hover:bg-maroon-deep"
+            className="ml-2 inline-flex items-center gap-1.5 rounded-button bg-gold px-4 py-2 text-sm font-semibold text-ink transition hover:bg-gold-hover"
           >
             <BookNowIcon className="size-4 shrink-0" aria-hidden />
             {t('nav.bookNow')}
@@ -130,7 +117,7 @@ export function Header() {
           <LanguageSwitcher compact />
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-sm border border-bhagwa/20 text-ink"
+            className="inline-flex size-10 items-center justify-center rounded-pill border border-gold/40 text-cream"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             onClick={() => {
@@ -152,7 +139,7 @@ export function Header() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-bhagwa/10 bg-cream lg:hidden"
+            className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-gold/20 bg-header lg:hidden"
           >
             <nav className="flex flex-col gap-1 px-4 py-4" aria-label="Mobile">
               {[...nav.primary, ...nav.explore].map((item) => (
@@ -164,10 +151,10 @@ export function Header() {
                     setOpen(false);
                   }}
                   className={({ isActive }) =>
-                      `inline-flex items-center gap-2.5 rounded-sm px-3 py-3 text-base font-semibold ${
-                        isActive ? 'bg-sand text-bhagwa' : 'text-ink-soft'
-                      }`
-                    }
+                    `inline-flex items-center gap-2.5 rounded-pill px-3 py-3 text-base font-semibold ${
+                      isActive ? 'bg-gold text-ink' : 'text-cream'
+                    }`
+                  }
                 >
                   <NavItemIcon path={item.to} className="size-4 shrink-0" />
                   {t(item.labelKey)}

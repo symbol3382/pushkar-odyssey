@@ -17,7 +17,7 @@ export function PageHero({ eyebrow, title, subtitle, image, imageAlt = '' }: Pag
           <img src={image} alt={imageAlt} className="size-full object-cover" />
         </div>
       ) : (
-        <div className="absolute inset-0 bg-gradient-to-br from-maroon via-bhagwa-deep to-ink" />
+        <div className="absolute inset-0 bg-gradient-to-br from-navy-deep via-navy to-surface" />
       )}
       <HeroScrim tone="bottom" />
       <div className="relative mx-auto flex min-h-[calc(52vh-6rem)] max-w-page items-end px-4 pb-14 sm:min-h-[calc(56vh-7rem)] sm:px-6 sm:pb-16 lg:px-8 lg:pb-20">
@@ -28,11 +28,9 @@ export function PageHero({ eyebrow, title, subtitle, image, imageAlt = '' }: Pag
           className="text-shadow-hero max-w-4xl"
         >
           {eyebrow ? (
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-soft">
-              {eyebrow}
-            </p>
+            <p className="font-script text-3xl text-cream sm:text-4xl">{eyebrow}</p>
           ) : null}
-          <h1 className="mt-3 font-display text-4xl text-balance text-cream sm:text-5xl lg:text-6xl">
+          <h1 className="mt-2 font-display text-4xl text-balance text-gold italic sm:text-5xl lg:text-6xl">
             {title}
           </h1>
           {subtitle ? (

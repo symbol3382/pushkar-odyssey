@@ -45,8 +45,8 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
         type="button"
         className={
           compact
-            ? 'inline-flex size-10 items-center justify-center text-ink transition hover:text-bhagwa'
-            : 'inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft transition hover:text-bhagwa'
+            ? 'inline-flex size-10 items-center justify-center text-cream transition hover:text-gold'
+            : 'inline-flex items-center gap-1.5 text-sm font-medium text-cream transition hover:text-gold'
         }
         aria-label={t('language.label')}
         aria-haspopup="listbox"
@@ -72,7 +72,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
             transition={{ duration: 0.18 }}
             className="absolute right-0 top-full z-50 pt-2"
           >
-            <div className="min-w-44 overflow-hidden rounded-sm border border-bhagwa/15 bg-cream shadow-lg shadow-ink/10">
+            <div className="min-w-44 overflow-hidden rounded-card border border-gold/30 bg-surface shadow-lg shadow-navy-deep/40">
               {SUPPORTED_LANGUAGES.map((lang) => {
                 const selected = lang.code === current.code;
                 return (
@@ -83,15 +83,15 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
                     aria-selected={selected}
                     className={`flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-sm transition ${
                       selected
-                        ? 'bg-sand text-bhagwa'
-                        : 'text-ink-soft hover:bg-sand hover:text-bhagwa'
+                        ? 'bg-gold text-ink'
+                        : 'text-cream hover:bg-navy hover:text-gold'
                     }`}
                     onClick={() => {
                       choose(lang.code);
                     }}
                   >
                     <span className="font-medium">{lang.nativeLabel}</span>
-                    <span className="text-xs text-ink-soft/70">{lang.englishLabel}</span>
+                    <span className="text-xs text-cream-muted">{lang.englishLabel}</span>
                   </button>
                 );
               })}

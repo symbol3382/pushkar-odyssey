@@ -13,6 +13,21 @@ export const structure: StructureResolver = (S) =>
     .title("Content")
     .items([
       S.listItem()
+        .title("App")
+        .child(
+          S.list()
+            .title("App")
+            .items([
+              S.listItem()
+                .title("Theme")
+                .child(
+                  S.list()
+                    .title("Theme")
+                    .items([singleton("appTheme", "Values", "appTheme")(S)]),
+                ),
+            ]),
+        ),
+      S.listItem()
         .title("Site")
         .child(
           S.list()
@@ -53,7 +68,7 @@ export const structure: StructureResolver = (S) =>
         ),
     ]);
 
-const SINGLETONS = new Set(["siteSettings", "homePage", "historyPage"]);
+const SINGLETONS = new Set(["appTheme", "siteSettings", "homePage", "historyPage"]);
 
 export function filterNewDocumentOptions(
   items: { templateId: string }[],

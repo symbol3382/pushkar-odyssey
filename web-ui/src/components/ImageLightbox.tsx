@@ -73,7 +73,7 @@ export function ImageLightbox({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/85 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-navy/90 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={active.alt || 'Image preview'}
@@ -82,7 +82,7 @@ export function ImageLightbox({
       <button
         type="button"
         onClick={onClose}
-        className="absolute top-4 right-4 z-[110] inline-flex size-11 items-center justify-center rounded-sm bg-cream/15 text-cream transition hover:bg-cream/25"
+        className="absolute top-4 right-4 z-[110] inline-flex size-11 items-center justify-center rounded-pill bg-cream/15 text-cream transition hover:bg-cream/25"
         aria-label="Close image"
       >
         <HiMiniXMark className="size-6" aria-hidden />
@@ -96,7 +96,7 @@ export function ImageLightbox({
               event.stopPropagation();
               goPrev();
             }}
-            className="absolute top-1/2 left-3 z-[110] inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-sm bg-cream/15 text-cream transition hover:bg-cream/25 sm:left-5"
+            className="absolute top-1/2 left-3 z-[110] inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-pill bg-cream/15 text-cream transition hover:bg-cream/25 sm:left-5"
             aria-label="Previous image"
           >
             <HiMiniChevronLeft className="size-6" aria-hidden />
@@ -107,12 +107,12 @@ export function ImageLightbox({
               event.stopPropagation();
               goNext();
             }}
-            className="absolute top-1/2 right-3 z-[110] inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-sm bg-cream/15 text-cream transition hover:bg-cream/25 sm:right-5"
+            className="absolute top-1/2 right-3 z-[110] inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-pill bg-cream/15 text-cream transition hover:bg-cream/25 sm:right-5"
             aria-label="Next image"
           >
             <HiMiniChevronRight className="size-6" aria-hidden />
           </button>
-          <p className="absolute top-4 left-4 z-[110] rounded-sm bg-cream/15 px-3 py-1.5 text-xs font-semibold tracking-wide text-cream">
+          <p className="absolute top-4 left-4 z-[110] rounded-pill bg-cream/15 px-3 py-1.5 text-xs font-semibold tracking-wide text-cream">
             {safeIndex + 1} / {count}
           </p>
         </>
@@ -198,14 +198,14 @@ function LightboxStage({ image }: { image: LightboxImage }) {
 
   return (
     <div className="contents" onWheel={onWheel}>
-      <div className="absolute bottom-4 left-1/2 z-[110] flex -translate-x-1/2 items-center gap-2 rounded-sm bg-cream/15 p-1.5 backdrop-blur-sm">
+      <div className="absolute bottom-4 left-1/2 z-[110] flex -translate-x-1/2 items-center gap-2 rounded-pill bg-cream/15 p-1.5 backdrop-blur-sm">
         <button
           type="button"
           onClick={(event) => {
             event.stopPropagation();
             changeZoom(zoom - ZOOM_STEP);
           }}
-          className="inline-flex size-10 items-center justify-center rounded-sm text-cream transition hover:bg-cream/20 disabled:opacity-40"
+          className="inline-flex size-10 items-center justify-center rounded-pill text-cream transition hover:bg-cream/20 disabled:opacity-40"
           aria-label="Zoom out"
           disabled={zoom <= MIN_ZOOM}
         >
@@ -220,7 +220,7 @@ function LightboxStage({ image }: { image: LightboxImage }) {
             event.stopPropagation();
             changeZoom(zoom + ZOOM_STEP);
           }}
-          className="inline-flex size-10 items-center justify-center rounded-sm text-cream transition hover:bg-cream/20 disabled:opacity-40"
+          className="inline-flex size-10 items-center justify-center rounded-pill text-cream transition hover:bg-cream/20 disabled:opacity-40"
           aria-label="Zoom in"
           disabled={zoom >= MAX_ZOOM}
         >

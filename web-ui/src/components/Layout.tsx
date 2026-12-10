@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { ThemeStyle } from './ThemeStyle';
 
 export function Layout() {
   const location = useLocation();
@@ -15,6 +16,7 @@ export function Layout() {
 
   return (
     <div className="flex min-h-dvh flex-col">
+      <ThemeStyle />
       <Header />
       <main className="flex-1">
         <AnimatePresence mode="wait">

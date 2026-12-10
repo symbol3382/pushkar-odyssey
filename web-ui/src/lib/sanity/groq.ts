@@ -94,6 +94,30 @@ export function featuredByTypeQuery(documentType: string) {
   return `*[_type == "${documentType}" && featured == true] | order(sortOrder asc, title.en asc) ${card}`;
 }
 
+export const themeQuery = `*[_id == "appTheme"][0]{
+  values {
+    page,
+    pageDeep,
+    surface,
+    gold,
+    goldHover,
+    cream,
+    creamMuted,
+    sand,
+    ink,
+    border,
+    header,
+    footer,
+    fontSans,
+    fontDisplay,
+    fontScript,
+    fontStylesheetUrl,
+    radiusCard,
+    radiusButton,
+    radiusPill
+  }
+}`;
+
 export const siteSettingsQuery = `*[_id == "siteSettings"][0]{
   name,
   description,

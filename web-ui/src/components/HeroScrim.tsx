@@ -7,9 +7,9 @@ export function HeroScrim({
   if (tone === 'page') {
     return (
       <>
-        <div className="absolute inset-0 bg-ink/25" aria-hidden />
+        <div className="absolute inset-0 bg-navy/25" aria-hidden />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-cream from-[12%] via-ink/35 via-[42%] to-ink/15"
+          className="absolute inset-0 bg-gradient-to-t from-navy from-[12%] via-navy/35 via-[42%] to-navy/15"
           aria-hidden
         />
       </>
@@ -19,7 +19,7 @@ export function HeroScrim({
   if (tone === 'card') {
     return (
       <div
-        className="absolute inset-0 bg-gradient-to-t from-ink/65 via-ink/10 to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-navy/15 to-transparent"
         aria-hidden
       />
     );
@@ -27,9 +27,9 @@ export function HeroScrim({
 
   return (
     <>
-      <div className="absolute inset-0 bg-ink/15" aria-hidden />
+      <div className="absolute inset-0 bg-navy/20" aria-hidden />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/25 to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-navy-deep/85 via-navy/30 to-transparent"
         aria-hidden
       />
     </>
