@@ -9,7 +9,7 @@ import type { CardView } from '../content/views';
 type FeaturedMap = Record<Catalog['id'], CardView[]>;
 
 const goldButton =
-  'mt-8 inline-flex rounded-button bg-gold px-5 py-3 text-sm font-semibold text-ink transition hover:bg-gold-hover';
+  'gold-button mt-8 inline-flex rounded-button px-5 py-3 text-sm font-semibold transition';
 
 export function HomeCategorySections({ featured }: { featured: FeaturedMap }) {
   return (
@@ -201,7 +201,7 @@ function PreviewLink({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/85 via-navy/10 to-transparent" />
         <p className="absolute right-14 bottom-4 left-4 font-display text-xl text-cream">{item.title}</p>
-        <span className="absolute right-3 bottom-3 inline-flex size-9 items-center justify-center rounded-pill bg-gold text-ink">
+        <span className="gold-button absolute right-3 bottom-3 inline-flex size-9 items-center justify-center rounded-pill">
           <HiMiniArrowRight className="size-4" aria-hidden />
         </span>
       </Link>

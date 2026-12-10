@@ -25,7 +25,7 @@ export function Header() {
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `inline-flex items-center gap-1.5 rounded-pill px-3.5 py-2 text-sm font-semibold tracking-wide transition ${
-      isActive ? 'bg-gold text-ink' : 'text-cream hover:text-gold'
+      isActive ? 'gold-button' : 'text-cream hover:text-gold'
     }`;
 
   return (
@@ -106,7 +106,7 @@ export function Header() {
           <LanguageSwitcher />
           <Link
             to="/contact"
-            className="ml-2 inline-flex items-center gap-1.5 rounded-button bg-gold px-4 py-2 text-sm font-semibold text-ink transition hover:bg-gold-hover"
+            className="gold-button ml-2 inline-flex items-center gap-1.5 rounded-button px-4 py-2 text-sm font-semibold transition"
           >
             <BookNowIcon className="size-4 shrink-0" aria-hidden />
             {t('nav.bookNow')}
@@ -152,7 +152,7 @@ export function Header() {
                   }}
                   className={({ isActive }) =>
                     `inline-flex items-center gap-2.5 rounded-pill px-3 py-3 text-base font-semibold ${
-                      isActive ? 'bg-gold text-ink' : 'text-cream'
+                      isActive ? 'gold-button' : 'text-cream'
                     }`
                   }
                 >

@@ -74,7 +74,7 @@ export function WorksPage() {
           <p className="mt-12 text-center">
             <Link
               to="/contact"
-              className="inline-flex rounded-button bg-gold px-6 py-3 text-sm font-medium text-ink hover:bg-gold-hover"
+              className="gold-button inline-flex rounded-button px-6 py-3 text-sm font-medium"
             >
               {t('actions.planVisit')}
             </Link>

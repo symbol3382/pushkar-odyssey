@@ -83,7 +83,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
                     aria-selected={selected}
                     className={`flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-sm transition ${
                       selected
-                        ? 'bg-gold text-ink'
+                        ? 'gold-button'
                         : 'text-cream hover:bg-navy hover:text-gold'
                     }`}
                     onClick={() => {

@@ -34,7 +34,8 @@ export function PackageCard({
       transition={{ duration: 0.55, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
     >
       <Link to={to} className="group block">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-gold/45">
+        <div className="gold-border-gradient rounded-card p-px">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[calc(var(--radius-card)-1px)]">
           {image ? (
             <img
               src={image}
@@ -56,9 +57,10 @@ export function PackageCard({
           <p className="text-shadow-hero absolute right-14 bottom-4 left-4 font-display text-2xl text-cream">
             {title}
           </p>
-          <span className="absolute right-3 bottom-3 inline-flex size-9 items-center justify-center rounded-pill bg-gold text-ink transition group-hover:bg-gold-hover">
+          <span className="gold-button absolute right-3 bottom-3 inline-flex size-9 items-center justify-center rounded-pill transition">
             <HiMiniArrowRight className="size-4" aria-hidden />
           </span>
+        </div>
         </div>
         <p className="mt-3 text-sm leading-relaxed text-cream-muted">{summary}</p>
         {priceLabel ? <p className="mt-2 text-sm font-medium text-gold">{priceLabel}</p> : null}

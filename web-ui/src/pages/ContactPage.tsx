@@ -198,7 +198,7 @@ export function ContactPage() {
           )}
           <button
             type="submit"
-            className="mt-6 w-full rounded-button bg-gold py-3 text-sm font-medium text-ink transition hover:bg-gold-hover"
+            className="gold-button mt-6 w-full rounded-button py-3 text-sm font-medium transition"
           >
             {t('actions.continueWhatsApp')}
           </button>

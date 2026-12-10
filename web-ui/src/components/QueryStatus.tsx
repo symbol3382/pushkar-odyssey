@@ -32,7 +32,7 @@ export function QueryStatus({
         <button
           type="button"
           onClick={query.retry}
-          className="mt-5 rounded-button bg-gold px-5 py-2.5 text-sm font-medium text-ink hover:bg-gold-hover"
+          className="gold-button mt-5 rounded-button px-5 py-2.5 text-sm font-medium"
         >
           {t('actions.tryAgain')}
         </button>

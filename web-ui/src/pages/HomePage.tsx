@@ -77,7 +77,7 @@ export function HomePage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to={HERO_CTA.primary.to}
-                className="rounded-button bg-gold px-6 py-3 text-sm font-semibold text-ink transition hover:bg-gold-hover"
+                className="gold-button rounded-button px-6 py-3 text-sm font-semibold transition"
               >
                 {t('home.ctaPrimary', { ns: 'content' })} →
               </Link>
@@ -96,7 +96,8 @@ export function HomePage() {
         aria-label={t('nav.explore')}
         className="relative z-10 mx-auto -mt-16 max-w-page px-4 sm:-mt-20 sm:px-6 lg:px-8"
       >
-        <div className="grid grid-cols-2 gap-2 rounded-card border border-gold/40 bg-navy/85 p-3 shadow-lg shadow-navy-deep/40 backdrop-blur-md sm:grid-cols-3 lg:grid-cols-5">
+        <div className="gold-border-gradient rounded-card p-px shadow-lg shadow-navy-deep/40">
+          <div className="grid grid-cols-2 gap-2 rounded-[calc(var(--radius-card)-1px)] bg-navy/85 p-3 backdrop-blur-md sm:grid-cols-3 lg:grid-cols-5">
           {catalogs.map((catalog) => (
             <Link
               key={catalog.id}
@@ -109,6 +110,7 @@ export function HomePage() {
               </span>
             </Link>
           ))}
+          </div>
         </div>
       </nav>
 
@@ -186,9 +188,9 @@ function RuledHeading({ eyebrow, title }: { eyebrow?: string; title: string }) {
         <p className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">{eyebrow}</p>
       ) : null}
       <div className="mt-3 flex items-center justify-center gap-4">
-        <span className="h-px w-10 bg-gold sm:w-16" aria-hidden />
+        <span className="title-rule-left h-px w-14 sm:w-24" aria-hidden />
         <h2 className="font-display text-3xl text-cream italic sm:text-4xl">{title}</h2>
-        <span className="h-px w-10 bg-gold sm:w-16" aria-hidden />
+        <span className="title-rule-right h-px w-14 sm:w-24" aria-hidden />
       </div>
     </div>
   );

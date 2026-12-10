@@ -41,7 +41,7 @@ export function BookCTA({ type, title, slug, className = '', compact = false }: 
           href={wa}
           target="_blank"
           rel="noopener noreferrer"
-          className={`inline-flex items-center justify-center gap-2 rounded-button bg-gold font-medium text-ink transition hover:bg-gold-hover active:scale-[0.98] ${compact ? 'px-4 py-2 text-sm' : 'px-6 py-3 text-base'}`}
+          className={`gold-button inline-flex items-center justify-center gap-2 rounded-button font-medium transition active:scale-[0.98] ${compact ? 'px-4 py-2 text-sm' : 'px-6 py-3 text-base'}`}
         >
           <WhatsAppIcon className={compact ? 'size-4' : 'size-5'} />
           {t('actions.bookWhatsApp')}
