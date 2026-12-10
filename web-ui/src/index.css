@@ -1,24 +1,24 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-navy: #071433;
-  --color-navy-deep: #050e24;
-  --color-surface: #102456;
-  --color-gold: #e0b15a;
-  --color-gold-hover: #f0c96a;
-  --color-cream: #fff8ee;
-  --color-cream-muted: #e7d7c3;
-  --color-sand: #e8c98a;
-  --color-ink: #1a1208;
-  --color-border: #c9a15a;
-  --color-header: #071433;
-  --color-footer: #050e24;
+  --color-navy: #122347;
+  --color-navy-deep: #0b1630;
+  --color-surface: #0f1930;
+  --color-gold: #f5c451;
+  --color-gold-hover: #f7c548;
+  --color-cream: #ffffff;
+  --color-cream-muted: #d0d7e5;
+  --color-sand: #e09f24;
+  --color-ink: #0b1630;
+  --color-border: #f7c548;
+  --color-header: #0b1630;
+  --color-footer: #0b1630;
 
   --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
-  --font-script: 'Great Vibes', cursive;
-  --font-sans: 'Google Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-script: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 1.25rem;
+  --radius-card: 0.875rem;
   --radius-button: 999px;
   --radius-pill: 999px;
 
@@ -97,7 +97,13 @@
       var(--color-gold-hover) 42%,
       var(--color-gold) 100%
     );
+    transform: translateY(-1px);
   }
+}
+
+@utility glass-panel {
+  background-color: color-mix(in oklab, var(--color-navy-deep) 75%, transparent);
+  backdrop-filter: blur(12px);
 }
 
 @utility gold-border-gradient {
@@ -117,18 +123,13 @@
   }
 
   body {
-    @apply min-h-dvh bg-navy font-sans text-cream antialiased;
-    background-image:
-      radial-gradient(
-        ellipse 70% 42% at 0% -10%,
-        color-mix(in oklab, var(--color-gold) 18%, transparent),
-        transparent
-      ),
-      radial-gradient(
-        ellipse 46% 32% at 100% 0%,
-        color-mix(in oklab, var(--color-surface) 70%, transparent),
-        transparent
-      );
+    @apply min-h-dvh bg-navy-deep font-sans text-cream antialiased;
+    background-image: linear-gradient(
+      180deg,
+      var(--color-navy-deep) 0%,
+      var(--color-navy) 42%,
+      var(--color-navy-deep) 100%
+    );
   }
 
   ::selection {

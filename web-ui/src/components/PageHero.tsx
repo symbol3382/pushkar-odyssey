@@ -28,7 +28,7 @@ export function PageHero({ eyebrow, title, subtitle, image, imageAlt = '' }: Pag
           className="text-shadow-hero max-w-4xl"
         >
           {eyebrow ? (
-            <p className="font-script text-3xl text-cream sm:text-4xl">{eyebrow}</p>
+            <p className="font-display text-3xl text-cream italic sm:text-4xl">{eyebrow}</p>
           ) : null}
           <h1 className="mt-2 font-display text-4xl text-balance text-gold italic sm:text-5xl lg:text-6xl">
             {title}

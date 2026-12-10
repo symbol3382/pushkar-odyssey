@@ -9,7 +9,8 @@
     "contactWhatsApp": "नमस्ते! मेरा नाम {{name}} है।\nरुचि: {{interest}}\n{{extra}}\n\n{{brand}} वेबसाइट से भेजा गया।"
   },
   "home": {
-    "heroTitle": "Pushkar Odyssey",
+    "heroTitle": "पुष्कर",
+    "heroKicker": "आत्मा को जानें",
     "heroSubtitle": "भोर में घाटों पर चलें, आरती की रोशनी महसूस करें, शांत आँगनों में विश्राम करें — परंपरा, आधुनिक सहजता के साथ।",
     "ctaPrimary": "यात्राएँ देखें",
     "ctaSecondary": "पूजा बुक करें"

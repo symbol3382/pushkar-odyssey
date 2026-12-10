@@ -9,7 +9,8 @@
     "contactWhatsApp": "Namaste! I am {{name}}.\nInterest: {{interest}}\n{{extra}}\n\nSent from the {{brand}} website."
   },
   "home": {
-    "heroTitle": "Pushkar Odyssey",
+    "heroTitle": "Pushkar",
+    "heroKicker": "Discover the soul of",
     "heroSubtitle": "Walk the ghats at dawn, feel the aarti glow, rest in quiet courtyards — tradition, hosted with modern ease.",
     "ctaPrimary": "Explore darshan",
     "ctaSecondary": "Desert cultural night"

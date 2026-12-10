@@ -3,14 +3,10 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { BookCTA } from '../components/BookCTA';
-import { HeroScrim } from '../components/HeroScrim';
-import { HomeCategorySections } from '../components/HomeCategorySections';
 import { PackageCard } from '../components/PackageCard';
 import { QueryStatus } from '../components/QueryStatus';
 import { Seo } from '../components/Seo';
 import { WorksBanner } from '../components/WorksBanner';
-import { catalogs } from '../content/catalogs';
-import { NavItemIcon } from '../content/navIcons';
 import type { CardView, HomeHeroImage } from '../content/views';
 import {
   useLocalizedHome,
@@ -18,11 +14,19 @@ import {
   useLocalizedTestimonials,
 } from '../hooks/useLocalizedContent';
 import { organizationJsonLd } from '../lib/structuredData';
+import {
+  LuBedDouble,
+  LuFlower2,
+  LuLayers,
+  LuLeaf,
+  LuShieldCheck,
+  LuShoppingBag,
+  LuTent,
+  LuUsers,
+} from 'react-icons/lu';
+import { GiCamel } from 'react-icons/gi';
 
-const HERO_CTA = {
-  primary: { to: '/darshan' },
-  secondary: { to: '/cultural-program' },
-} as const;
+const HERO_CTA = { to: '/darshan' } as const;
 
 const HERO_ROTATE_MS = 7000;
 
@@ -33,8 +37,8 @@ export function HomePage() {
   const testimonials = useLocalizedTestimonials();
   const hero = home.data;
   const brand = t('site.brandName', { ns: 'content' });
-  const tagline = t('site.tagline', { ns: 'content' });
   const heroTitle = t('home.heroTitle', { ns: 'content' });
+  const heroKicker = t('home.heroKicker', { ns: 'content' });
   const heroSubtitle = t('home.heroSubtitle', { ns: 'content' });
   const heroImages = hero?.heroImages ?? [];
   const seoImage = heroImages[0]?.src;
@@ -57,62 +61,35 @@ export function HomePage() {
         jsonLd={site.data ? organizationJsonLd(site.data) : null}
       />
 
-      <section className="relative min-h-dvh overflow-hidden bg-navy-deep">
+      <section className="relative min-h-[88vh] overflow-hidden bg-navy-deep">
         <HomeHeroSlideshow images={heroImages} alt={heroTitle} />
-        <HeroScrim tone="bottom" />
-        <div className="relative mx-auto flex min-h-dvh max-w-page flex-col justify-end px-4 pt-28 pb-36 sm:px-6 sm:pb-40 lg:px-8">
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/70 via-navy-deep/20 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-navy-deep to-transparent" />
+        <div className="relative mx-auto flex min-h-[88vh] max-w-page flex-col justify-center px-4 pt-28 pb-28 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 32 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="text-shadow-hero max-w-4xl"
+            className="text-shadow-hero max-w-3xl"
           >
-            <p className="font-script text-4xl text-cream sm:text-5xl">{tagline}</p>
-            <h1 className="mt-2 font-display text-5xl leading-[1.05] text-gold italic sm:text-6xl lg:text-7xl">
+            <p className="font-display text-3xl text-cream italic sm:text-4xl">{heroKicker}</p>
+            <h1 className="mt-1 font-display text-6xl leading-none text-gold sm:text-7xl lg:text-8xl">
               {heroTitle}
             </h1>
-            <p className="mt-5 max-w-3xl text-base leading-relaxed text-cream/90 sm:text-lg">
+            <p className="mt-4 max-w-xl text-sm font-medium tracking-wide text-cream sm:text-base">
               {heroSubtitle}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to={HERO_CTA.primary.to}
-                className="gold-button rounded-button px-6 py-3 text-sm font-semibold transition"
-              >
-                {t('home.ctaPrimary', { ns: 'content' })} →
-              </Link>
-              <Link
-                to={HERO_CTA.secondary.to}
-                className="rounded-button border border-cream/50 bg-navy/30 px-6 py-3 text-sm font-medium text-cream backdrop-blur-sm transition hover:bg-navy/50"
-              >
-                {t('home.ctaSecondary', { ns: 'content' })}
-              </Link>
-            </div>
+            <Link
+              to={HERO_CTA.to}
+              className="gold-button mt-8 inline-flex rounded-button px-6 py-3 text-sm font-semibold transition hover:-translate-y-0.5"
+            >
+              {t('home.ctaPrimary', { ns: 'content' })} →
+            </Link>
           </motion.div>
         </div>
       </section>
 
-      <nav
-        aria-label={t('nav.explore')}
-        className="relative z-10 mx-auto -mt-16 max-w-page px-4 sm:-mt-20 sm:px-6 lg:px-8"
-      >
-        <div className="gold-border-gradient rounded-card p-px shadow-lg shadow-navy-deep/40">
-          <div className="grid grid-cols-2 gap-2 rounded-[calc(var(--radius-card)-1px)] bg-navy/85 p-3 backdrop-blur-md sm:grid-cols-3 lg:grid-cols-5">
-          {catalogs.map((catalog) => (
-            <Link
-              key={catalog.id}
-              to={catalog.path}
-              className="flex flex-col items-center gap-2 rounded-card px-2 py-4 text-center text-cream transition hover:bg-surface hover:text-gold"
-            >
-              <NavItemIcon path={catalog.path} className="size-7 text-gold" />
-              <span className="text-xs font-semibold tracking-wide sm:text-sm">
-                {t(catalog.copy.nav)}
-              </span>
-            </Link>
-          ))}
-          </div>
-        </div>
-      </nav>
+      <QuickCategories />
 
       {featuredCards.length > 0 ? (
         <section className="mx-auto max-w-page px-4 py-16 sm:px-6 lg:px-8">
@@ -127,8 +104,7 @@ export function HomePage() {
                 image={item.image}
                 imageAlt={item.imageAlt}
                 imageSrcSet={item.imageSrcSet}
-                priceLabel={item.priceLabel}
-                meta={item.meta}
+                variant="feature"
                 index={index}
               />
             ))}
@@ -136,8 +112,11 @@ export function HomePage() {
         </section>
       ) : null}
 
+      <StaysBanner image={featured.tour[0]?.image || featured.cultural[0]?.image || seoImage} />
+
+      <WhyChoose />
+
       <WorksBanner />
-      <HomeCategorySections featured={featured} />
 
       <QueryStatus query={testimonials}>
         {testimonials.data && testimonials.data.length > 0 ? (
@@ -178,6 +157,90 @@ export function HomePage() {
         </div>
       </section>
     </>
+  );
+}
+
+const quickLinks = [
+  { to: '/darshan', labelKey: 'nav.darshan', Icon: LuFlower2 },
+  { to: '/cultural-program', labelKey: 'home.quickDesert', Icon: LuTent },
+  { to: '/cultural-program', labelKey: 'home.quickCamel', Icon: GiCamel },
+  { to: '/best-sellers', labelKey: 'home.quickShop', Icon: LuShoppingBag },
+  { to: '/tours', labelKey: 'nav.stays', Icon: LuBedDouble },
+  { to: '/tours', labelKey: 'nav.packages', Icon: LuLayers },
+] as const;
+
+function QuickCategories() {
+  const { t } = useTranslation('common');
+  return (
+    <nav
+      aria-label={t('nav.explore')}
+      className="relative z-10 mx-auto -mt-12 max-w-page px-4 sm:px-6 lg:px-8"
+    >
+      <div className="gold-border-gradient rounded-2xl p-px">
+        <div className="grid grid-cols-3 overflow-hidden rounded-[15px] bg-navy-deep/92 backdrop-blur-md sm:grid-cols-6">
+          {quickLinks.map(({ to, labelKey, Icon }) => (
+            <Link
+              key={labelKey}
+              to={to}
+              className="flex flex-col items-center gap-2 border-cream/10 px-2 py-5 text-center text-cream transition hover:bg-cream/5 hover:text-gold sm:border-r sm:last:border-r-0"
+            >
+              <Icon className="size-7 stroke-[1.4] text-gold" aria-hidden />
+              <span className="text-xs font-semibold tracking-wide sm:text-sm">{t(labelKey)}</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+function StaysBanner({ image }: { image?: string }) {
+  const { t } = useTranslation('common');
+  return (
+    <section className="mx-auto max-w-page px-4 pb-4 sm:px-6 lg:px-8">
+      <div className="gold-border-gradient rounded-2xl p-px">
+        <div className="relative grid overflow-hidden rounded-[15px] bg-navy-deep md:grid-cols-2">
+          {image ? (
+            <img src={image} alt="" className="h-64 w-full object-cover md:h-full" />
+          ) : (
+            <div className="h-64 bg-surface md:h-72" />
+          )}
+          <div className="bg-mandala relative flex flex-col justify-center px-8 py-10 sm:px-12">
+            <h2 className="font-display text-4xl text-cream sm:text-5xl">{t('home.staysBannerTitle')}</h2>
+            <p className="mt-3 text-sm tracking-wide text-cream-muted">{t('home.staysBannerTags')}</p>
+            <Link
+              to="/tours"
+              className="gold-button mt-6 inline-flex w-fit rounded-button px-6 py-3 text-sm font-semibold transition hover:-translate-y-0.5"
+            >
+              {t('home.staysBannerCta')} →
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WhyChoose() {
+  const { t } = useTranslation('common');
+  const items = [
+    { label: t('home.whyCurated'), Icon: LuFlower2 },
+    { label: t('home.whyExperts'), Icon: LuUsers },
+    { label: t('home.whyAuthentic'), Icon: LuLeaf },
+    { label: t('home.whySafe'), Icon: LuShieldCheck },
+  ];
+  return (
+    <section className="mx-auto max-w-page px-4 py-16 sm:px-6 lg:px-8">
+      <RuledHeading title={t('home.whyTitle')} />
+      <div className="mt-10 grid grid-cols-2 gap-8 lg:grid-cols-4">
+        {items.map(({ label, Icon }) => (
+          <div key={label} className="flex flex-col items-center gap-3 text-center">
+            <Icon className="size-9 stroke-[1.3] text-gold" aria-hidden />
+            <p className="max-w-40 text-sm font-semibold text-cream">{label}</p>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 

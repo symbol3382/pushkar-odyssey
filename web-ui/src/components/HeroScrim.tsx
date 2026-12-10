@@ -19,7 +19,7 @@ export function HeroScrim({
   if (tone === 'card') {
     return (
       <div
-        className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-navy/15 to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-navy-deep/95 from-[10%] to-transparent to-60%"
         aria-hidden
       />
     );
