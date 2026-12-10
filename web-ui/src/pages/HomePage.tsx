@@ -79,12 +79,6 @@ export function HomePage() {
             <p className="mt-4 max-w-xl text-sm font-medium tracking-wide text-cream sm:text-base">
               {heroSubtitle}
             </p>
-            <Link
-              to={HERO_CTA.to}
-              className="gold-button mt-8 inline-flex rounded-button px-6 py-3 text-sm font-semibold transition hover:-translate-y-0.5"
-            >
-              {t('home.ctaPrimary', { ns: 'content' })} →
-            </Link>
           </motion.div>
         </div>
       </section>
