@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { images } from '../content/images';
-import { useLocalizedSite } from '../hooks/useLocalizedContent';
 import { markWelcomeSeen } from '../lib/welcome';
 
 interface WelcomeLoaderProps {
@@ -10,10 +9,7 @@ interface WelcomeLoaderProps {
 }
 
 export function WelcomeLoader({ onDone }: WelcomeLoaderProps) {
-  const { t } = useTranslation(['common', 'content']);
-  const siteQuery = useLocalizedSite();
-  const brandName = siteQuery.data?.brandName ?? t('site.brandName', { ns: 'content' });
-  const tagline = siteQuery.data?.tagline;
+  const { t } = useTranslation('common');
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(true);
 
@@ -47,7 +43,7 @@ export function WelcomeLoader({ onDone }: WelcomeLoaderProps) {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-maroon-deep"
+          className="fixed inset-0 z-[100] overflow-hidden bg-maroon-deep"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.02 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -55,43 +51,23 @@ export function WelcomeLoader({ onDone }: WelcomeLoaderProps) {
           aria-live="polite"
           aria-label={t('welcome.aria')}
         >
-          <div className="bg-mandala absolute inset-0 opacity-50" aria-hidden />
-          <div
-            className="pointer-events-none absolute -left-20 top-1/4 size-72 rounded-full bg-bhagwa/30 blur-3xl"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute -right-16 bottom-1/4 size-64 rounded-full bg-gold/20 blur-3xl"
-            aria-hidden
+          <img
+            src={images.welcomeScreen}
+            alt=""
+            className="absolute inset-0 size-full object-cover object-center"
           />
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex flex-col items-center px-6 text-center"
-          >
-            <motion.img
-              src={images.logo}
-              alt=""
-              className="mb-6 size-24 object-contain drop-shadow-xl"
-              animate={{ rotate: [0, 4, -3, 0] }}
-              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-            />
-            <p className="font-display text-4xl text-cream sm:text-5xl">{t('welcome.namaste')}</p>
-            <p className="mt-2 font-display text-2xl text-gold-soft sm:text-3xl">{brandName}</p>
-            {tagline && <p className="mt-3 max-w-sm text-sm text-sand/75">{tagline}</p>}
-
-            <div className="mt-10 h-1 w-48 overflow-hidden rounded-full bg-cream/15 sm:w-64">
+          <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center bg-gradient-to-t from-ink/55 to-transparent px-6 pt-16 pb-8 sm:pb-10">
+            <div className="h-1 w-48 overflow-hidden rounded-full bg-cream/25 sm:w-64">
               <motion.div
                 className="h-full rounded-full bg-gradient-to-r from-bhagwa via-gold to-bhagwa-light"
                 style={{ width: progressWidth }}
               />
             </div>
-            <p className="mt-3 text-xs tracking-[0.25em] text-sand/50 uppercase">
+            <p className="mt-3 text-xs tracking-[0.25em] text-cream/80 uppercase">
               {t('welcome.opening')}
             </p>
-          </motion.div>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

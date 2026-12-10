@@ -14,6 +14,7 @@ import contactUsBanner from '../assets/contact-us-banner.jpg';
  */
 export const images = {
   logo: '/android-chrome-192x192.png',
+  welcomeScreen: '/images/welcome-pc.png',
   lakeAarti: '/images/lake-aarti.svg',
   pushkarBazaar: '/images/pushkar-bazaar.svg',
   haveliStay: '/images/haveli-stay.svg',
