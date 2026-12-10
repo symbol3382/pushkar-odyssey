@@ -2,7 +2,7 @@
   "site": {
     "brandName": "Pushkar Odyssey",
     "tagline": "Darshan, desert nights, tours, celebrations, and Pushkar’s best sellers",
-    "shortDescription": "Pushkar darshan, cultural desert programs, tour packages, festivals and hospitality, plus products, garments, and property — arranged by enquiry on WhatsApp.",
+    "shortDescription": "Pushkar darshan, Thar Nights, tour packages, festivals and hospitality, plus products, garments, and property — arranged by enquiry on WhatsApp.",
     "address": "Near Brahma Temple, Pushkar, Rajasthan 305022",
     "bookingTemplate": "Namaste! I would like to book:\n\n*{{type}}*: {{title}}\nRef: {{slug}}\n{{details}}\n\nPlease share availability and next steps. Thank you.",
     "footerWhatsApp": "Namaste! I found {{brand}} online and would like to plan a visit.",
@@ -13,7 +13,7 @@
     "heroKicker": "Discover the soul of",
     "heroSubtitle": "Walk the ghats at dawn, feel the aarti glow, rest in quiet courtyards — tradition, hosted with modern ease.",
     "ctaPrimary": "Explore darshan",
-    "ctaSecondary": "Desert cultural night"
+    "ctaSecondary": "Thar Nights"
   },
   "contact": {
     "title": "Contact us",

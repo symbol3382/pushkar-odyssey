@@ -8,7 +8,6 @@ import {
   homeQuery,
   pageBySlugQuery,
   siteSettingsQuery,
-  themeQuery,
   testimonialsQuery,
   worksQuery,
 } from './groq';
@@ -19,7 +18,6 @@ import type {
   RawHistory,
   RawHomePayload,
   RawPage,
-  RawAppTheme,
   RawSiteSettings,
   RawTestimonial,
   RawWork,
@@ -27,10 +25,6 @@ import type {
 
 export function getSiteSettings(): Promise<RawSiteSettings | null> {
   return sanityFetch('site', siteSettingsQuery);
-}
-
-export function getAppTheme(): Promise<RawAppTheme | null> {
-  return sanityFetch('theme', themeQuery);
 }
 
 export function getHome(): Promise<RawHomePayload> {

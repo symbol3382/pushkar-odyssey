@@ -8,7 +8,7 @@ import {
 
 export const culturalProgram = defineType({
   name: "culturalProgram",
-  title: "Cultural program",
+  title: "Thar Nights",
   type: "document",
   description: `${publishingNote} Desert night camping, cultural evenings, and dune ride experiences.`,
   fields: [
@@ -48,9 +48,9 @@ export const culturalProgram = defineType({
     select: { title: "title.en", media: "featuredImage", kind: "kind" },
     prepare({ title, media, kind }) {
       return {
-        title: title || "Untitled cultural program",
+        title: title || "Untitled Thar Night",
         media,
-        subtitle: kind || "Cultural program",
+        subtitle: kind || "Thar Nights",
       };
     },
   },

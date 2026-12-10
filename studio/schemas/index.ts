@@ -4,7 +4,6 @@ import { itineraryDay } from "./objects/itineraryDay";
 import { localeBlockContent, localeString, localeText } from "./objects/locale";
 import { price } from "./objects/price";
 import { seo } from "./objects/seo";
-import { appTheme } from "./documents/appTheme";
 import { bestSeller } from "./documents/bestSeller";
 import { categoryPage } from "./documents/categoryPage";
 import { culturalProgram } from "./documents/culturalProgram";
@@ -28,7 +27,6 @@ export const schemaTypes = [
   price,
   coordinates,
   itineraryDay,
-  appTheme,
   siteSettings,
   homePage,
   historyPage,

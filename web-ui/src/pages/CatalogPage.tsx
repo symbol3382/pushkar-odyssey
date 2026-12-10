@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { catalogById, type CatalogId } from '../content/catalogs';
 import { EmptyCatalog, QueryStatus } from '../components/QueryStatus';
@@ -16,7 +16,13 @@ export function CatalogPage({ catalogId }: { catalogId: CatalogId }) {
   const catalog = catalogById(catalogId);
   const site = useLocalizedSite();
   const listing = useLocalizedCatalog(catalogId);
-  const items = listing.data ?? [];
+  const [params] = useSearchParams();
+  const kind = params.get('kind');
+  const items = (listing.data ?? []).filter((item) => {
+    if (kind === 'property') return item.groupKey === 'property';
+    if (kind === 'souvenir') return item.groupKey !== 'property';
+    return true;
+  });
   const brand = site.data?.brandName ?? t('site.brandName', { ns: 'content' });
   const title = t(catalog.copy.title);
   const subtitle = t(catalog.copy.subtitle);

@@ -3,7 +3,7 @@ import { choiceField, imageField, publishingNote } from "../fields";
 
 const CATEGORY_OPTIONS = [
   { title: "Darshan", value: "darshan" },
-  { title: "Cultural program", value: "cultural" },
+  { title: "Thar Nights", value: "cultural" },
   { title: "Tour packages", value: "tour" },
   { title: "Events", value: "events" },
   { title: "Best sellers", value: "bestsellers" },

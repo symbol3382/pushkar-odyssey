@@ -24,7 +24,7 @@
     "events": "इवेंट्स",
     "property": "Property",
     "boho": "बोहो कपड़े",
-    "cultural": "सांस्कृतिक कार्यक्रम",
+    "cultural": "थार नाइट्स",
     "bestsellers": "बेस्ट सेलर"
   },
   "actions": {
@@ -128,9 +128,12 @@
     "whyExperts": "स्थानीय विशेषज्ञ",
     "whyAuthentic": "प्रामाणिक और टिकाऊ",
     "whySafe": "सुरक्षित और भरोसेमंद",
-    "quickDesert": "रेगिस्तानी कैंप",
-    "quickCamel": "ऊँट सफारी",
-    "quickShop": "स्थानीय खरीदारी",
+    "quickDarshan": "पुष्कर दर्शन",
+    "quickThar": "थार नाइट्स",
+    "quickSouvenir": "स्मृति चिह्न",
+    "quickItineraries": "यात्रा और ठहराव",
+    "quickEvents": "इवेंट और आतिथ्य",
+    "quickProperty": "रियल एस्टेट और संपत्ति",
     "bohoEyebrow": "परिधान",
     "bohoTitle": "बोहो कपड़े"
   },

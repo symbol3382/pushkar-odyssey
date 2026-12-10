@@ -125,10 +125,11 @@ function cards(
   catalog: Catalog,
 ): CardView[] {
   if (!items) return [];
-  return items.flatMap((item) => {
-    const card = mapCard(item, context, catalog.path, catalogMeta(item, catalog, context));
-    return card ? [card] : [];
-  });
+    return items.flatMap((item) => {
+      const card = mapCard(item, context, catalog.path, catalogMeta(item, catalog, context));
+      if (!card) return [];
+      return [{ ...card, groupKey: item.kind?.trim() ?? undefined }];
+    });
 }
 
 export function mapCatalogCards(

@@ -15,18 +15,16 @@ import {
 } from '../hooks/useLocalizedContent';
 import { organizationJsonLd } from '../lib/structuredData';
 import {
-  LuBedDouble,
+  LuBuilding2,
+  LuCalendarDays,
   LuFlower2,
-  LuLayers,
   LuLeaf,
+  LuMap,
   LuShieldCheck,
   LuShoppingBag,
   LuTent,
   LuUsers,
 } from 'react-icons/lu';
-import { GiCamel } from 'react-icons/gi';
-
-const HERO_CTA = { to: '/darshan' } as const;
 
 const HERO_ROTATE_MS = 7000;
 
@@ -155,12 +153,12 @@ export function HomePage() {
 }
 
 const quickLinks = [
-  { to: '/darshan', labelKey: 'nav.darshan', Icon: LuFlower2 },
-  { to: '/cultural-program', labelKey: 'home.quickDesert', Icon: LuTent },
-  { to: '/cultural-program', labelKey: 'home.quickCamel', Icon: GiCamel },
-  { to: '/best-sellers', labelKey: 'home.quickShop', Icon: LuShoppingBag },
-  { to: '/tours', labelKey: 'nav.stays', Icon: LuBedDouble },
-  { to: '/tours', labelKey: 'nav.packages', Icon: LuLayers },
+  { to: '/darshan', labelKey: 'home.quickDarshan', Icon: LuFlower2 },
+  { to: '/cultural-program', labelKey: 'home.quickThar', Icon: LuTent },
+  { to: '/best-sellers?kind=souvenir', labelKey: 'home.quickSouvenir', Icon: LuShoppingBag },
+  { to: '/tours', labelKey: 'home.quickItineraries', Icon: LuMap },
+  { to: '/events', labelKey: 'home.quickEvents', Icon: LuCalendarDays },
+  { to: '/best-sellers?kind=property', labelKey: 'home.quickProperty', Icon: LuBuilding2 },
 ] as const;
 
 function QuickCategories() {
@@ -179,7 +177,7 @@ function QuickCategories() {
               className="flex flex-col items-center gap-2 border-cream/10 px-2 py-5 text-center text-cream transition hover:bg-cream/5 hover:text-gold sm:border-r sm:last:border-r-0"
             >
               <Icon className="size-7 stroke-[1.4] text-gold" aria-hidden />
-              <span className="text-xs font-semibold tracking-wide sm:text-sm">{t(labelKey)}</span>
+              <span className="text-xs leading-tight font-semibold tracking-wide sm:text-sm">{t(labelKey)}</span>
             </Link>
           ))}
         </div>
