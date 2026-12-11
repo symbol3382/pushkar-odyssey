@@ -1,4 +1,4 @@
-{
+const content = {
   "site": {
     "brandName": "Pushkar Odyssey",
     "tagline": "Darshan, desert nights, tours, celebrations, and Pushkar’s best sellers",
@@ -205,4 +205,6 @@
       "inclusions": ["2-hour coverage", "20 edited photos", "Private gallery link"]
     }
   }
-}
+} as const;
+
+export default content;

@@ -1,7 +1,7 @@
 import { keyFromSelector, type TOptions } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import common from '../locales/en/common';
-import content from '../locales/en/content.json';
+import content from '../locales/en/content';
 
 type Messages = typeof common & typeof content;
 
