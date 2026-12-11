@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
@@ -50,7 +50,7 @@ export function HomePage() {
   const featuredCards = pickFeatured(featured);
 
   return (
-    <>
+    <div className="bg-navy-deep">
       <Seo
         title={site.data?.seoTitle ?? brand}
         description={site.data?.seoDescription ?? t('site.shortDescription', { ns: 'content' })}
@@ -62,7 +62,7 @@ export function HomePage() {
       <section className="relative min-h-[88vh] overflow-hidden bg-navy-deep">
         <HomeHeroSlideshow images={heroImages} alt={heroTitle} />
         <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/70 via-navy-deep/20 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-navy-deep to-transparent" />
+        <div className="hero-bottom-fade pointer-events-none absolute inset-x-0 bottom-0 h-[38%]" aria-hidden />
         <div className="relative mx-auto flex min-h-[88vh] max-w-page flex-col justify-center px-4 pt-28 pb-28 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 32 }}
@@ -148,7 +148,7 @@ export function HomePage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 
@@ -163,21 +163,43 @@ const quickLinks = [
 
 function QuickCategories() {
   const { t } = useTranslation('common');
+  const navRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    const panel = panelRef.current;
+    if (!nav || !panel) return;
+    const update = () => {
+      nav.style.marginTop = `${String(-panel.offsetHeight / 2)}px`;
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(panel);
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <nav
+      ref={navRef}
       aria-label={t('nav.explore')}
-      className="relative z-10 mx-auto -mt-12 max-w-page px-4 sm:px-6 lg:px-8"
+      className="relative z-10 mx-auto mb-8 max-w-page px-4 sm:px-6 lg:px-8"
     >
-      <div className="gold-border-gradient rounded-2xl p-px">
+      <div
+        ref={panelRef}
+        className="gold-border-gradient rounded-2xl p-px"
+      >
         <div className="grid grid-cols-3 overflow-hidden rounded-[15px] bg-navy-deep/92 backdrop-blur-md sm:grid-cols-6">
           {quickLinks.map(({ to, labelKey, Icon }) => (
             <Link
               key={labelKey}
               to={to}
-              className="flex flex-col items-center gap-2 border-cream/10 px-2 py-5 text-center text-cream transition hover:bg-cream/5 hover:text-gold sm:border-r sm:last:border-r-0"
+              className="flex flex-col items-center gap-4 border-cream/10 px-3 py-8 text-center text-cream transition hover:bg-cream/5 hover:text-gold sm:border-r sm:last:border-r-0"
             >
-              <Icon className="size-7 stroke-[1.4] text-gold" aria-hidden />
-              <span className="text-xs leading-tight font-semibold tracking-wide sm:text-sm">{t(labelKey)}</span>
+              <Icon className="size-12 stroke-[1.4] text-gold sm:size-14" aria-hidden />
+              <span className="text-base leading-tight font-semibold tracking-wide sm:text-lg">{t(labelKey)}</span>
             </Link>
           ))}
         </div>

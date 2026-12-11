@@ -1,8 +1,12 @@
 import type { PortableTextBlock } from '@portabletext/types';
-import type { ContentLanguage } from './locale';
 
-export type LocaleString = Partial<Record<ContentLanguage, string>>;
-export type LocaleBlocks = Partial<Record<ContentLanguage, PortableTextBlock[]>>;
+export interface LocaleString {
+  en?: string | null;
+}
+
+export interface LocaleBlocks {
+  en?: PortableTextBlock[] | null;
+}
 
 export interface SanityImage {
   crop?: { top: number; bottom: number; left: number; right: number } | null;

@@ -322,9 +322,5 @@
     "callUs": "Call Us",
     "writeToUs": "Write to us",
     "copyright": "© {{year}} {{brand}}."
-  },
-  "language": {
-    "label": "Language",
-    "choose": "Choose language"
   }
 }

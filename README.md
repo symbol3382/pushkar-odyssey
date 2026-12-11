@@ -98,8 +98,7 @@ Use the least access that still lets the client work. An editor can create and p
 
 ### How the client edits content
 
-- Add a darshan visit, vedic pooja, desert experience, tour package, stay, festival, product, event, or property from the matching list. Fill the English fields, generate the slug, add an image with alt text, and publish.
-- Other languages are optional fields on the same document. An empty translation shows the English text. Do not leave English blank.
+- Add a darshan visit, vedic pooja, desert experience, tour package, stay, festival, product, event, or property from the matching list. Fill in the fields, generate the slug, add an image with alt text, and publish. Do not leave the title blank.
 - Prices are optional. Leave the price empty when the offer is enquiry-only. A number is a starting price, not a confirmed quote. A stay listing does not show live room availability. A property price is not a confirmed offer.
 - Vedic poojas can be in person, online, or both. Desert night camps list the evening sequence under inclusions. Products belong to either the Pushkar goods catalog or the boho clothing catalog.
 - Slugs become the public URL, such as `/tours/pushkar-two-days`. Change a slug only when you accept that older links will stop working.

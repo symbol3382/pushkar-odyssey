@@ -6,7 +6,6 @@ import { HiMiniBars3, HiMiniChevronDown, HiMiniXMark } from 'react-icons/hi2';
 import { images } from '../content/images';
 import { NavItemIcon } from '../content/navIcons';
 import { useLocalizedSite } from '../hooks/useLocalizedContent';
-import { LanguageSwitcher } from './LanguageSwitcher';
 
 const experiences = [
   { labelKey: 'nav.darshan', to: '/darshan' },
@@ -123,7 +122,6 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <LanguageSwitcher compact />
           <button
             type="button"
             className="inline-flex size-10 items-center justify-center rounded-pill border border-cream/25 text-cream transition hover:border-gold hover:text-gold"

@@ -101,6 +101,16 @@
   }
 }
 
+@utility hero-bottom-fade {
+  background-image: linear-gradient(
+    to top,
+    var(--color-navy-deep) 0%,
+    var(--color-navy-deep) 36%,
+    rgb(from var(--color-navy-deep) r g b / 0.45) 68%,
+    rgb(from var(--color-navy-deep) r g b / 0) 100%
+  );
+}
+
 @utility glass-panel {
   background-color: color-mix(in oklab, var(--color-navy-deep) 75%, transparent);
   backdrop-filter: blur(12px);

@@ -1,48 +1,40 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { plainField } from "../../components/plainField";
 import { languages } from "../languages";
 
 function localeFields(kind: "string" | "text") {
   return languages.map((language) =>
     defineField({
       name: language.id,
-      title: language.title,
       type: kind,
-      description:
-        language.id === "en"
-          ? "Write this in English. The website uses English when another language is empty."
-          : "Optional Hindi. Leave empty to show the English text.",
+      components: { field: plainField },
     }),
   );
 }
 
 export const localeString = defineType({
   name: "localeString",
-  title: "Localized string",
+  title: "Text",
   type: "object",
   fields: localeFields("string"),
 });
 
 export const localeText = defineType({
   name: "localeText",
-  title: "Localized text",
+  title: "Text",
   type: "object",
-  description: "Plain text or Markdown (for service descriptions).",
   fields: localeFields("text"),
 });
 
 export const localeBlockContent = defineType({
   name: "localeBlockContent",
-  title: "Localized rich text",
+  title: "Rich text",
   type: "object",
   fields: languages.map((language) =>
     defineField({
       name: language.id,
-      title: language.title,
       type: "array",
-      description:
-        language.id === "en"
-          ? "Required. Use headings and paragraphs. Do not paste raw HTML."
-          : "Optional Hindi. Leave empty to show the English text.",
+      components: { field: plainField },
       of: [
         defineArrayMember({
           type: "block",

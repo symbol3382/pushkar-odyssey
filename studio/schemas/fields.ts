@@ -17,12 +17,11 @@ export function requiredLocale(
       rule.custom((value) => {
         if (kind === "localeBlockContent") {
           const english = (value as { en?: unknown[] } | undefined)?.en;
-          if (!Array.isArray(english) || english.length === 0)
-            return "English text is required";
+          if (!Array.isArray(english) || english.length === 0) return "This field is required";
           return true;
         }
         const english = (value as { en?: string } | undefined)?.en;
-        if (!english?.trim()) return "English text is required";
+        if (!english?.trim()) return "This field is required";
         return true;
       }),
   });
@@ -33,7 +32,7 @@ export const slugField = defineField({
   title: "Slug",
   type: "slug",
   description:
-    "Used in the page address. Generate it from the English title. Avoid changing it after the page has been shared.",
+    "Used in the page address. Generate it from the title. Avoid changing it after the page has been shared.",
   options: { source: "title.en", maxLength: 96 },
   validation: (rule) =>
     rule.required().custom((slug) => {
