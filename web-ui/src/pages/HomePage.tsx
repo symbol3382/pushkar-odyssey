@@ -68,13 +68,13 @@ export function HomePage() {
             initial={{ opacity: 0, y: 32 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="text-shadow-hero max-w-3xl"
+            className="text-shadow-hero max-w-4xl"
           >
-            <p className="font-display text-3xl text-cream italic sm:text-4xl">{heroKicker}</p>
-            <h1 className="mt-1 font-display text-6xl leading-none text-gold sm:text-7xl lg:text-8xl">
+            <p className="font-courgette text-4xl text-cream sm:text-5xl lg:text-6xl">{heroKicker}</p>
+            <h1 className="mt-1 font-kaushan text-7xl leading-tight text-gold sm:text-8xl lg:text-9xl">
               {heroTitle}
             </h1>
-            <p className="mt-4 max-w-xl text-sm font-medium tracking-wide text-cream sm:text-base">
+            <p className="font-courgette mt-4 max-w-xl text-base text-cream sm:text-lg">
               {heroSubtitle}
             </p>
           </motion.div>

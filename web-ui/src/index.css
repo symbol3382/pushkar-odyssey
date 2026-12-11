@@ -16,6 +16,8 @@
 
   --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
   --font-script: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-courgette: 'Courgette', cursive;
+  --font-kaushan: 'Kaushan Script', cursive;
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 0.875rem;
