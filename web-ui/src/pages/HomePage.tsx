@@ -192,16 +192,26 @@ function QuickCategories() {
         className="gold-border-gradient rounded-2xl p-px"
       >
         <div className="grid grid-cols-3 overflow-hidden rounded-[15px] bg-navy-deep/92 backdrop-blur-md sm:grid-cols-6">
-          {quickLinks.map(({ to, labelKey, Icon }) => (
-            <Link
-              key={labelKey}
-              to={to}
-              className="flex flex-col items-center gap-4 border-cream/10 px-3 py-8 text-center text-cream transition hover:bg-cream/5 hover:text-gold sm:border-r sm:last:border-r-0"
-            >
-              <Icon className="size-12 stroke-[1.4] text-gold sm:size-14" aria-hidden />
-              <span className="text-base leading-tight font-semibold tracking-wide sm:text-lg">{t(labelKey)}</span>
-            </Link>
-          ))}
+          {quickLinks.map(({ to, labelKey, Icon }, index) => {
+            const endOfRow = (index + 1) % 3 === 0;
+            const isLast = index === quickLinks.length - 1;
+            return (
+              <Link
+                key={labelKey}
+                to={to}
+                className="relative flex flex-col items-center gap-4 px-3 py-8 text-center text-cream transition hover:bg-cream/5 hover:text-gold"
+              >
+                {isLast ? null : (
+                  <span
+                    className={`title-rule-vertical pointer-events-none absolute inset-y-5 right-0 w-[3px] ${endOfRow ? 'max-sm:hidden' : ''}`}
+                    aria-hidden
+                  />
+                )}
+                <Icon className="size-12 stroke-[1.4] text-gold sm:size-14" aria-hidden />
+                <span className="text-base leading-tight font-semibold tracking-wide sm:text-lg">{t(labelKey)}</span>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </nav>
@@ -265,9 +275,9 @@ function RuledHeading({ eyebrow, title }: { eyebrow?: string; title: string }) {
         <p className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">{eyebrow}</p>
       ) : null}
       <div className="mt-3 flex items-center justify-center gap-4">
-        <span className="title-rule-left h-px w-14 sm:w-24" aria-hidden />
+        <span className="title-rule-left h-[3px] w-14 rounded-full sm:w-24" aria-hidden />
         <h2 className="font-display text-3xl text-cream italic sm:text-4xl">{title}</h2>
-        <span className="title-rule-right h-px w-14 sm:w-24" aria-hidden />
+        <span className="title-rule-right h-[3px] w-14 rounded-full sm:w-24" aria-hidden />
       </div>
     </div>
   );

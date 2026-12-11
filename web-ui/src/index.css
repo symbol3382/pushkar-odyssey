@@ -81,6 +81,17 @@
   );
 }
 
+@utility title-rule-vertical {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in oklab, var(--color-gold) 45%, transparent) 22%,
+    var(--color-gold-hover) 50%,
+    color-mix(in oklab, var(--color-gold) 45%, transparent) 78%,
+    transparent 100%
+  );
+}
+
 @utility gold-button {
   color: var(--color-ink);
   background-image: linear-gradient(
