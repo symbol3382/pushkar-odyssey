@@ -86,7 +86,7 @@ export function HomePage() {
       {featuredCards.length > 0 ? (
         <section className="mx-auto max-w-page px-4 py-16 sm:px-6 lg:px-8">
           <RuledHeading title={t($ => $.home.featuredTitle)} />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 flex flex-wrap items-start justify-start gap-4 sm:gap-5 lg:gap-6">
             {featuredCards.map((item, index) => (
               <PackageCard
                 key={`${item.to}-${item.slug}`}
