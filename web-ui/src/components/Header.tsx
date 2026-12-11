@@ -1,26 +1,26 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useTranslation } from 'react-i18next';
+import { messageKey, useAppTranslation } from '../i18n/useAppTranslation';
 import { HiMiniBars3, HiMiniChevronDown, HiMiniXMark } from 'react-icons/hi2';
 import { images } from '../content/images';
 import { NavItemIcon } from '../content/navIcons';
 import { useLocalizedSite } from '../hooks/useLocalizedContent';
 
 const experiences = [
-  { labelKey: 'nav.darshan', to: '/darshan' },
-  { labelKey: 'nav.cultural', to: '/cultural-program' },
-  { labelKey: 'nav.events', to: '/events' },
+  { labelKey: messageKey(($) => $.nav.darshan), to: '/darshan' },
+  { labelKey: messageKey(($) => $.nav.cultural), to: '/cultural-program' },
+  { labelKey: messageKey(($) => $.nav.events), to: '/events' },
 ] as const;
 
 const more = [
-  { labelKey: 'nav.works', to: '/works' },
-  { labelKey: 'nav.history', to: '/history' },
-  { labelKey: 'nav.contact', to: '/contact' },
+  { labelKey: messageKey(($) => $.nav.works), to: '/works' },
+  { labelKey: messageKey(($) => $.nav.history), to: '/history' },
+  { labelKey: messageKey(($) => $.nav.contact), to: '/contact' },
 ] as const;
 
 export function Header() {
-  const { t } = useTranslation('common');
+  const { t } = useAppTranslation('common');
   const site = useLocalizedSite().data;
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(() => window.scrollY > 12);
@@ -82,7 +82,7 @@ export function Header() {
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
           <NavLink to="/" end className={({ isActive }) => pill(isActive)}>
-            {t('nav.home')}
+            {t($ => $.nav.home)}
           </NavLink>
           <div
             className="relative"
@@ -101,7 +101,7 @@ export function Header() {
                 setMenu((current) => (current === 'experiences' ? null : 'experiences'));
               }}
             >
-              {t('nav.experiences')}
+              {t($ => $.nav.experiences)}
               <HiMiniChevronDown className="size-3.5" aria-hidden />
             </button>
             <AnimatePresence>
@@ -111,13 +111,13 @@ export function Header() {
             </AnimatePresence>
           </div>
           <NavLink to="/tours" className={({ isActive }) => pill(isActive)}>
-            {t('nav.stays')}
+            {t($ => $.nav.stays)}
           </NavLink>
           <NavLink to="/best-sellers" className={({ isActive }) => pill(isActive)}>
-            {t('nav.shop')}
+            {t($ => $.nav.shop)}
           </NavLink>
           <Link to="/tours" className={pill(false)}>
-            {t('nav.packages')}
+            {t($ => $.nav.packages)}
           </Link>
         </nav>
 
@@ -146,11 +146,11 @@ export function Header() {
           >
             <nav className="flex flex-col gap-1 px-4 py-4" aria-label="Menu">
               {[
-                { labelKey: 'nav.home', to: '/' },
+                { labelKey: messageKey(($) => $.nav.home), to: '/' },
                 ...experiences,
-                { labelKey: 'nav.stays', to: '/tours' },
-                { labelKey: 'nav.shop', to: '/best-sellers' },
-                { labelKey: 'nav.packages', to: '/tours' },
+                { labelKey: messageKey(($) => $.nav.stays), to: '/tours' },
+                { labelKey: messageKey(($) => $.nav.shop), to: '/best-sellers' },
+                { labelKey: messageKey(($) => $.nav.packages), to: '/tours' },
                 ...more,
               ].map((item) => (
                 <NavLink
@@ -183,7 +183,7 @@ function Dropdown({
   items: readonly { labelKey: string; to: string }[];
   onNavigate: () => void;
 }) {
-  const { t } = useTranslation('common');
+  const { t } = useAppTranslation('common');
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { useAppTranslation } from '../i18n/useAppTranslation';
 import { FaWhatsapp } from 'react-icons/fa6';
 import { LuMail, LuPhone } from 'react-icons/lu';
 import { images } from '../content/images';
@@ -10,12 +10,12 @@ import { buildCallUrl, buildWhatsAppUrl } from '../lib/whatsapp';
 const COPYRIGHT_YEAR = 2026;
 
 export function Footer() {
-  const { t } = useTranslation(['common', 'content']);
+  const { t } = useAppTranslation(['common', 'content']);
   const siteQuery = useLocalizedSite();
   const site = siteQuery.data;
   const whatsapp = site
     ? buildWhatsAppUrl(
-        t('site.footerWhatsApp', { ns: 'content', brand: site.brandName }),
+        t($ => $.site.footerWhatsApp, { ns: 'content', brand: site.brandName }),
         site.contact.whatsapp,
       )
     : null;
@@ -47,7 +47,7 @@ export function Footer() {
         </div>
         <div>
           <p className="text-xs font-semibold tracking-[0.2em] text-gold uppercase">
-            {t('footer.explore')}
+            {t($ => $.footer.explore)}
           </p>
           <ul className="mt-4 grid grid-cols-2 gap-2">
             {nav.footer.map((item) => (
@@ -61,7 +61,7 @@ export function Footer() {
         </div>
         <div>
           <p className="text-xs font-semibold tracking-[0.2em] text-gold uppercase">
-            {t('footer.reachUs')}
+            {t($ => $.footer.reachUs)}
           </p>
           <div className="mt-4 flex flex-col gap-3 text-sm">
             {whatsapp && (
@@ -72,13 +72,13 @@ export function Footer() {
                 className="inline-flex items-center gap-2 text-cream hover:text-gold"
               >
                 <FaWhatsapp className="size-4 shrink-0" aria-hidden />
-                {t('footer.whatsapp')}
+                {t($ => $.footer.whatsapp)}
               </a>
             )}
             {call && site?.contact.phone && (
               <a href={call} className="inline-flex items-center gap-2 hover:text-gold">
                 <LuPhone className="size-4 shrink-0" aria-hidden />
-                {t('footer.callUs')}
+                {t($ => $.footer.callUs)}
               </a>
             )}
             {site?.contact.email && (
@@ -87,7 +87,7 @@ export function Footer() {
                 className="inline-flex items-center gap-2 hover:text-gold"
               >
                 <LuMail className="size-4 shrink-0" aria-hidden />
-                {t('footer.writeToUs')}
+                {t($ => $.footer.writeToUs)}
               </a>
             )}
             {socials.map((item) => (
@@ -105,7 +105,7 @@ export function Footer() {
         </div>
       </div>
       <div className="relative border-t border-gold/25 py-4 text-center text-xs text-cream-muted">
-        {t('footer.copyright', { year: COPYRIGHT_YEAR, brand: site?.brandName ?? '' })}
+        {t($ => $.footer.copyright, { year: COPYRIGHT_YEAR, brand: site?.brandName ?? '' })}
       </div>
     </footer>
   );

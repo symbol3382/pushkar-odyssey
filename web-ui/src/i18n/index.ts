@@ -1,7 +1,7 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-import enCommon from '../locales/en/common.json';
+import enCommon from '../locales/en/common';
 import enContent from '../locales/en/content.json';
 
 void i18n.use(initReactI18next).init({

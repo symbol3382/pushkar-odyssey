@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useAppTranslation } from '../i18n/useAppTranslation';
 import { catalogById, type CatalogId } from '../content/catalogs';
 import { images } from '../content/images';
 import type {
@@ -51,28 +51,31 @@ const emptyHome: HomeView = {
 };
 
 function useMapContext(): MapContext {
-  const { t, i18n } = useTranslation('common');
+  const { t, i18n } = useAppTranslation('common');
   return {
     language: i18n.resolvedLanguage ?? i18n.language,
-    fromLabel: t('pages.startingFrom'),
-    durationLabel: (days, nights) => t('pages.durationNights', { days, nights }),
-    dayLabel: (day) => t('pages.dayNumber', { day }),
-    optionLabel: (group, value) => t(`catalog.${group}.${value}`, { defaultValue: value }),
+    fromLabel: t($ => $.pages.startingFrom),
+    durationLabel: (days, nights) => t($ => $.pages.durationNights, { days, nights }),
+    dayLabel: (day) => t($ => $.pages.dayNumber, { day }),
+    optionLabel: (group, value) => {
+      const key = `catalog.${group}.${value}`;
+      return t(key, { defaultValue: value });
+    },
   };
 }
 
 function useSiteCopy(): SiteView {
-  const { t } = useTranslation('content');
+  const { t } = useAppTranslation('content');
   return {
-    brandName: t('site.brandName'),
-    tagline: t('site.tagline'),
-    shortDescription: t('site.shortDescription'),
+    brandName: t($ => $.site.brandName),
+    tagline: t($ => $.site.tagline),
+    shortDescription: t($ => $.site.shortDescription),
     footerText: '',
     contact: { whatsapp: '', phone: '', email: '', address: '', mapUrl: '' },
     social: { instagram: '', facebook: '', youtube: '' },
-    bookingTemplate: t('site.bookingTemplate'),
-    seoTitle: t('site.brandName'),
-    seoDescription: t('site.shortDescription'),
+    bookingTemplate: t($ => $.site.bookingTemplate),
+    seoTitle: t($ => $.site.brandName),
+    seoDescription: t($ => $.site.shortDescription),
     source: 'local',
   };
 }

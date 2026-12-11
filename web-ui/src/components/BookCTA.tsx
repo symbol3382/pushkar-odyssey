@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { useAppTranslation } from '../i18n/useAppTranslation';
 import type { BookingType } from '../content/types';
 import { useLocalizedSite } from '../hooks/useLocalizedContent';
 import { buildBookingUrl, buildCallUrl } from '../lib/whatsapp';
@@ -13,7 +13,7 @@ interface BookCTAProps {
 }
 
 export function BookCTA({ type, title, slug, className = '', compact = false }: BookCTAProps) {
-  const { t, i18n } = useTranslation('common');
+  const { t, i18n } = useAppTranslation('common');
   const site = useLocalizedSite();
   const location = useLocation();
   const pageUrl =
@@ -44,7 +44,7 @@ export function BookCTA({ type, title, slug, className = '', compact = false }: 
           className={`gold-button inline-flex items-center justify-center gap-2 rounded-button font-medium transition active:scale-[0.98] ${compact ? 'px-4 py-2 text-sm' : 'px-6 py-3 text-base'}`}
         >
           <WhatsAppIcon className={compact ? 'size-4' : 'size-5'} />
-          {t('actions.bookWhatsApp')}
+          {t($ => $.actions.bookWhatsApp)}
         </a>
       )}
       {call && (
@@ -53,7 +53,7 @@ export function BookCTA({ type, title, slug, className = '', compact = false }: 
           className={`inline-flex items-center justify-center gap-2 rounded-button border border-gold/40 bg-navy/40 font-medium text-cream transition hover:border-gold hover:bg-surface ${compact ? 'px-4 py-2 text-sm' : 'px-6 py-3 text-base'}`}
         >
           <PhoneIcon className={compact ? 'size-4' : 'size-5'} />
-          {t('actions.call')}
+          {t($ => $.actions.call)}
         </a>
       )}
     </div>

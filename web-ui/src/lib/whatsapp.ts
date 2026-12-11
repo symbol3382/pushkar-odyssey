@@ -1,4 +1,5 @@
 import type { TFunction } from 'i18next';
+import { messageKey } from '../i18n/useAppTranslation';
 import type { BookingType } from '../content/types';
 
 export interface BookingPayload {
@@ -27,12 +28,12 @@ export function buildCallUrl(phone: string): string | null {
 }
 
 const TYPE_KEYS: Record<BookingType, string> = {
-  darshan: 'booking.typeDarshan',
-  cultural: 'booking.typeCultural',
-  tour: 'booking.typeTour',
-  events: 'booking.typeEvent',
-  bestsellers: 'booking.typeBestseller',
-  general: 'booking.typeGeneral',
+  darshan: messageKey(($) => $.booking.typeDarshan),
+  cultural: messageKey(($) => $.booking.typeCultural),
+  tour: messageKey(($) => $.booking.typeTour),
+  events: messageKey(($) => $.booking.typeEvent),
+  bestsellers: messageKey(($) => $.booking.typeBestseller),
+  general: messageKey(($) => $.booking.typeGeneral),
 };
 
 export function buildBookingMessage(
@@ -43,14 +44,14 @@ export function buildBookingMessage(
 ): string {
   const detailLines: string[] = [];
   if (payload.date)
-    detailLines.push(t('booking.preferredDate', { date: payload.date, ns: 'common' }));
+    detailLines.push(t(messageKey(($) => $.booking.preferredDate), { date: payload.date, ns: 'common' }));
   if (payload.guests)
-    detailLines.push(t('booking.guests', { guests: payload.guests, ns: 'common' }));
-  if (payload.notes) detailLines.push(t('booking.notes', { notes: payload.notes, ns: 'common' }));
+    detailLines.push(t(messageKey(($) => $.booking.guests), { guests: payload.guests, ns: 'common' }));
+  if (payload.notes) detailLines.push(t(messageKey(($) => $.booking.notes), { notes: payload.notes, ns: 'common' }));
 
   const details = detailLines.length
     ? detailLines.join('\n')
-    : t('booking.detailsFallback', { ns: 'common' });
+    : t(messageKey(($) => $.booking.detailsFallback), { ns: 'common' });
   const typeLabel = t(TYPE_KEYS[payload.type], { ns: 'common' });
   const message = template
     .replaceAll('{{type}}', typeLabel)

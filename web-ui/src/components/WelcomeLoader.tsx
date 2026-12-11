@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useTranslation } from 'react-i18next';
+import { useAppTranslation } from '../i18n/useAppTranslation';
 import { images } from '../content/images';
 import { markWelcomeSeen } from '../lib/welcome';
 
@@ -9,7 +9,7 @@ interface WelcomeLoaderProps {
 }
 
 export function WelcomeLoader({ onDone }: WelcomeLoaderProps) {
-  const { t } = useTranslation('common');
+  const { t } = useAppTranslation('common');
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(true);
 
@@ -49,7 +49,7 @@ export function WelcomeLoader({ onDone }: WelcomeLoaderProps) {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           role="status"
           aria-live="polite"
-          aria-label={t('welcome.aria')}
+          aria-label={t($ => $.welcome.aria)}
         >
           <img
             src={images.welcomeScreen}
@@ -65,7 +65,7 @@ export function WelcomeLoader({ onDone }: WelcomeLoaderProps) {
               />
             </div>
             <p className="mt-3 text-xs tracking-[0.25em] text-cream/80 uppercase">
-              {t('welcome.opening')}
+              {t($ => $.welcome.opening)}
             </p>
           </div>
         </motion.div>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { useTranslation } from 'react-i18next';
+import { messageKey, useAppTranslation } from '../i18n/useAppTranslation';
 import { BookCTA } from '../components/BookCTA';
 import { PackageCard } from '../components/PackageCard';
 import { QueryStatus } from '../components/QueryStatus';
@@ -29,15 +29,15 @@ import {
 const HERO_ROTATE_MS = 7000;
 
 export function HomePage() {
-  const { t } = useTranslation(['common', 'content']);
+  const { t } = useAppTranslation(['common', 'content']);
   const home = useLocalizedHome();
   const site = useLocalizedSite();
   const testimonials = useLocalizedTestimonials();
   const hero = home.data;
-  const brand = t('site.brandName', { ns: 'content' });
-  const heroTitle = t('home.heroTitle', { ns: 'content' });
-  const heroKicker = t('home.heroKicker', { ns: 'content' });
-  const heroSubtitle = t('home.heroSubtitle', { ns: 'content' });
+  const brand = t($ => $.site.brandName, { ns: 'content' });
+  const heroTitle = t($ => $.home.heroTitle, { ns: 'content' });
+  const heroKicker = t($ => $.home.heroKicker, { ns: 'content' });
+  const heroSubtitle = t($ => $.home.heroSubtitle, { ns: 'content' });
   const heroImages = hero?.heroImages ?? [];
   const seoImage = heroImages[0]?.src;
   const featured = {
@@ -53,7 +53,7 @@ export function HomePage() {
     <div className="bg-navy-deep">
       <Seo
         title={site.data?.seoTitle ?? brand}
-        description={site.data?.seoDescription ?? t('site.shortDescription', { ns: 'content' })}
+        description={site.data?.seoDescription ?? t($ => $.site.shortDescription, { ns: 'content' })}
         path="/"
         image={seoImage || site.data?.seoImage}
         jsonLd={site.data ? organizationJsonLd(site.data) : null}
@@ -85,7 +85,7 @@ export function HomePage() {
 
       {featuredCards.length > 0 ? (
         <section className="mx-auto max-w-page px-4 py-16 sm:px-6 lg:px-8">
-          <RuledHeading title={t('home.featuredTitle')} />
+          <RuledHeading title={t($ => $.home.featuredTitle)} />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {featuredCards.map((item, index) => (
               <PackageCard
@@ -114,8 +114,8 @@ export function HomePage() {
         {testimonials.data && testimonials.data.length > 0 ? (
           <section className="mx-auto max-w-page px-4 py-16 sm:px-6 lg:px-8">
             <RuledHeading
-              eyebrow={t('home.testimonialsEyebrow')}
-              title={t('pages.testimonialsTitle')}
+              eyebrow={t($ => $.home.testimonialsEyebrow)}
+              title={t($ => $.pages.testimonialsTitle)}
             />
             <div className="mt-8 grid gap-6 md:grid-cols-2">
               {testimonials.data.map((item) => (
@@ -142,9 +142,9 @@ export function HomePage() {
         <div className="relative overflow-hidden rounded-card border border-gold/35 bg-gradient-to-br from-navy-deep to-surface px-8 py-12 sm:px-12">
           <div className="bg-mandala absolute inset-0 opacity-40" aria-hidden />
           <div className="relative">
-            <h2 className="font-display text-3xl text-cream italic sm:text-4xl">{t('home.ctaTitle')}</h2>
-            <p className="mt-3 max-w-3xl text-cream-muted">{t('home.ctaBody')}</p>
-            <BookCTA type="general" title={t('home.customPlan')} className="mt-6" />
+            <h2 className="font-display text-3xl text-cream italic sm:text-4xl">{t($ => $.home.ctaTitle)}</h2>
+            <p className="mt-3 max-w-3xl text-cream-muted">{t($ => $.home.ctaBody)}</p>
+            <BookCTA type="general" title={t($ => $.home.customPlan)} className="mt-6" />
           </div>
         </div>
       </section>
@@ -153,16 +153,16 @@ export function HomePage() {
 }
 
 const quickLinks = [
-  { to: '/darshan', labelKey: 'home.quickDarshan', Icon: LuFlower2 },
-  { to: '/cultural-program', labelKey: 'home.quickThar', Icon: LuTent },
-  { to: '/best-sellers?kind=souvenir', labelKey: 'home.quickSouvenir', Icon: LuShoppingBag },
-  { to: '/tours', labelKey: 'home.quickItineraries', Icon: LuMap },
-  { to: '/events', labelKey: 'home.quickEvents', Icon: LuCalendarDays },
-  { to: '/best-sellers?kind=property', labelKey: 'home.quickProperty', Icon: LuBuilding2 },
+  { to: '/darshan', labelKey: messageKey(($) => $.home.quickDarshan), Icon: LuFlower2 },
+  { to: '/cultural-program', labelKey: messageKey(($) => $.home.quickThar), Icon: LuTent },
+  { to: '/best-sellers?kind=souvenir', labelKey: messageKey(($) => $.home.quickSouvenir), Icon: LuShoppingBag },
+  { to: '/tours', labelKey: messageKey(($) => $.home.quickItineraries), Icon: LuMap },
+  { to: '/events', labelKey: messageKey(($) => $.home.quickEvents), Icon: LuCalendarDays },
+  { to: '/best-sellers?kind=property', labelKey: messageKey(($) => $.home.quickProperty), Icon: LuBuilding2 },
 ] as const;
 
 function QuickCategories() {
-  const { t } = useTranslation('common');
+  const { t } = useAppTranslation('common');
   const navRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -184,7 +184,7 @@ function QuickCategories() {
   return (
     <nav
       ref={navRef}
-      aria-label={t('nav.explore')}
+      aria-label={t($ => $.nav.explore)}
       className="relative z-10 mx-auto mb-8 max-w-page px-4 sm:px-6 lg:px-8"
     >
       <div
@@ -209,7 +209,7 @@ function QuickCategories() {
 }
 
 function StaysBanner({ image }: { image?: string }) {
-  const { t } = useTranslation('common');
+  const { t } = useAppTranslation('common');
   return (
     <section className="mx-auto max-w-page px-4 pb-4 sm:px-6 lg:px-8">
       <div className="gold-border-gradient rounded-2xl p-px">
@@ -220,13 +220,13 @@ function StaysBanner({ image }: { image?: string }) {
             <div className="h-64 bg-surface md:h-72" />
           )}
           <div className="bg-mandala relative flex flex-col justify-center px-8 py-10 sm:px-12">
-            <h2 className="font-display text-4xl text-cream sm:text-5xl">{t('home.staysBannerTitle')}</h2>
-            <p className="mt-3 text-sm tracking-wide text-cream-muted">{t('home.staysBannerTags')}</p>
+            <h2 className="font-display text-4xl text-cream sm:text-5xl">{t($ => $.home.staysBannerTitle)}</h2>
+            <p className="mt-3 text-sm tracking-wide text-cream-muted">{t($ => $.home.staysBannerTags)}</p>
             <Link
               to="/tours"
               className="gold-button mt-6 inline-flex w-fit rounded-button px-6 py-3 text-sm font-semibold transition hover:-translate-y-0.5"
             >
-              {t('home.staysBannerCta')} →
+              {t($ => $.home.staysBannerCta)} →
             </Link>
           </div>
         </div>
@@ -236,16 +236,16 @@ function StaysBanner({ image }: { image?: string }) {
 }
 
 function WhyChoose() {
-  const { t } = useTranslation('common');
+  const { t } = useAppTranslation('common');
   const items = [
-    { label: t('home.whyCurated'), Icon: LuFlower2 },
-    { label: t('home.whyExperts'), Icon: LuUsers },
-    { label: t('home.whyAuthentic'), Icon: LuLeaf },
-    { label: t('home.whySafe'), Icon: LuShieldCheck },
+    { label: t($ => $.home.whyCurated), Icon: LuFlower2 },
+    { label: t($ => $.home.whyExperts), Icon: LuUsers },
+    { label: t($ => $.home.whyAuthentic), Icon: LuLeaf },
+    { label: t($ => $.home.whySafe), Icon: LuShieldCheck },
   ];
   return (
     <section className="mx-auto max-w-page px-4 py-16 sm:px-6 lg:px-8">
-      <RuledHeading title={t('home.whyTitle')} />
+      <RuledHeading title={t($ => $.home.whyTitle)} />
       <div className="mt-10 grid grid-cols-2 gap-8 lg:grid-cols-4">
         {items.map(({ label, Icon }) => (
           <div key={label} className="flex flex-col items-center gap-3 text-center">

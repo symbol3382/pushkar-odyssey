@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { useAppTranslation } from '../i18n/useAppTranslation';
 import { HeroScrim } from '../components/HeroScrim';
 import { PageHero } from '../components/PageHero';
 import { EmptyCatalog, QueryStatus } from '../components/QueryStatus';
@@ -8,31 +8,31 @@ import { Seo } from '../components/Seo';
 import { useLocalizedSite, useLocalizedWorks } from '../hooks/useLocalizedContent';
 
 export function WorksPage() {
-  const { t } = useTranslation(['common', 'content']);
+  const { t } = useAppTranslation(['common', 'content']);
   const site = useLocalizedSite();
   const works = useLocalizedWorks();
   const items = works.data ?? [];
-  const brand = site.data?.brandName ?? t('site.brandName', { ns: 'content' });
+  const brand = site.data?.brandName ?? t($ => $.site.brandName, { ns: 'content' });
 
   return (
     <>
       <Seo
-        title={`${t('works.pageTitle')} · ${brand}`}
-        description={t('works.pageSubtitle')}
+        title={`${t($ => $.works.pageTitle)} · ${brand}`}
+        description={t($ => $.works.pageSubtitle)}
         path="/works"
         image={items[0]?.image}
       />
       <PageHero
-        eyebrow={t('works.pageEyebrow')}
-        title={t('works.pageTitle')}
-        subtitle={t('works.pageSubtitle')}
+        eyebrow={t($ => $.works.pageEyebrow)}
+        title={t($ => $.works.pageTitle)}
+        subtitle={t($ => $.works.pageSubtitle)}
         image={items[0]?.image}
         imageAlt={items[0]?.imageAlt}
       />
       <QueryStatus query={works}>
         <div className="mx-auto max-w-page px-4 py-14 sm:px-6 lg:px-8">
           {items.length === 0 ? (
-            <EmptyCatalog message={t('pages.emptyWorks')} />
+            <EmptyCatalog message={t($ => $.pages.emptyWorks)} />
           ) : (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {items.map((item, i) => (
@@ -76,7 +76,7 @@ export function WorksPage() {
               to="/contact"
               className="gold-button inline-flex rounded-button px-6 py-3 text-sm font-medium"
             >
-              {t('actions.planVisit')}
+              {t($ => $.actions.planVisit)}
             </Link>
           </p>
         </div>

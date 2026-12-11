@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
-import { useTranslation } from 'react-i18next';
+import { useAppTranslation } from '../i18n/useAppTranslation';
 import { useLocalizedWorks } from '../hooks/useLocalizedContent';
 import { HeroScrim } from './HeroScrim';
 import { QueryStatus } from './QueryStatus';
 
 export function WorksBanner() {
-  const { t } = useTranslation('common');
+  const { t } = useAppTranslation('common');
   const works = useLocalizedWorks();
   if (works.status === 'error') {
     return (
@@ -23,15 +23,15 @@ export function WorksBanner() {
   return (
     <section
       className="relative border-y border-gold/20 bg-navy py-8"
-      aria-label={t('works.eyebrow')}
+      aria-label={t($ => $.works.eyebrow)}
     >
       <div className="mx-auto mb-5 flex max-w-page items-end justify-between px-4 sm:px-6 lg:px-8">
         <div>
           <p className="text-xs font-semibold tracking-[0.22em] text-gold uppercase">
-            {t('works.eyebrow')}
+            {t($ => $.works.eyebrow)}
           </p>
           <h2 className="mt-1 font-display text-3xl text-cream italic sm:text-4xl">
-            {t('works.bannerTitle')}
+            {t($ => $.works.bannerTitle)}
           </h2>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { useAppTranslation } from '../i18n/useAppTranslation';
 import { BookCTA } from '../components/BookCTA';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { BulletList, Gallery, TextBlock } from '../components/DetailBits';
@@ -14,12 +14,12 @@ import { pageJsonLd } from '../lib/structuredData';
 
 export function CatalogDetailPage({ catalogId }: { catalogId: CatalogId }) {
   const { slug } = useParams();
-  const { t } = useTranslation('common');
+  const { t } = useAppTranslation('common');
   const catalog = catalogById(catalogId);
   const site = useLocalizedSite();
   const listing = useLocalizedCatalogItem(catalogId, slug);
   const item = listing.data;
-  const brand = site.data?.brandName ?? t('site.brandName', { ns: 'content' });
+  const brand = site.data?.brandName ?? t($ => $.site.brandName, { ns: 'content' });
 
   if (listing.status !== 'ready' || !item) {
     return (
@@ -70,7 +70,7 @@ export function CatalogDetailPage({ catalogId }: { catalogId: CatalogId }) {
       </div>
       <Breadcrumbs
         items={[
-          { label: t('nav.home'), to: '/' },
+          { label: t($ => $.nav.home), to: '/' },
           { label: t(catalog.copy.nav), to: catalog.path },
           { label: item.title },
         ]}
@@ -80,16 +80,16 @@ export function CatalogDetailPage({ catalogId }: { catalogId: CatalogId }) {
           <MarkdownText source={item.bodyMarkdown} fallback={item.description} />
           {item.startTime ? (
             <p className="mt-6 text-sm text-cream-muted">
-              {t('pages.startTime')}: {item.startTime}
+              {t($ => $.pages.startTime)}: {item.startTime}
             </p>
           ) : null}
-          {item.seasonal ? <p className="mt-6 text-sm text-cream-muted">{t('pages.seasonal')}</p> : null}
+          {item.seasonal ? <p className="mt-6 text-sm text-cream-muted">{t($ => $.pages.seasonal)}</p> : null}
           {item.programFlow.length > 0 ? (
-            <BulletList title={t('pages.programFlow')} items={item.programFlow} />
+            <BulletList title={t($ => $.pages.programFlow)} items={item.programFlow} />
           ) : null}
           {item.itinerary.length > 0 ? (
             <>
-              <h2 className="mt-10 font-display text-2xl text-cream">{t('pages.itinerary')}</h2>
+              <h2 className="mt-10 font-display text-2xl text-cream">{t($ => $.pages.itinerary)}</h2>
               <ol className="mt-4 space-y-4">
                 {item.itinerary.map((step) => (
                   <li key={`${step.day}-${step.title}`} className="border-l-2 border-gold/50 pl-4">
@@ -106,7 +106,7 @@ export function CatalogDetailPage({ catalogId }: { catalogId: CatalogId }) {
           ) : null}
           {item.notes.length > 0 ? (
             <>
-              <h2 className="mt-10 font-display text-2xl text-cream">{t('pages.notes')}</h2>
+              <h2 className="mt-10 font-display text-2xl text-cream">{t($ => $.pages.notes)}</h2>
               <div className="mt-4 space-y-4">
                 {item.notes.map((note) => (
                   <div key={note.question}>
@@ -117,13 +117,13 @@ export function CatalogDetailPage({ catalogId }: { catalogId: CatalogId }) {
               </div>
             </>
           ) : null}
-          <BulletList title={t('pages.inclusions')} items={item.inclusions} />
-          <BulletList title={t('pages.highlights')} items={item.highlights} />
-          <BulletList title={t('pages.exclusions')} items={item.exclusions} />
-          <TextBlock title={t('pages.format')} text={item.format} />
-          <TextBlock title={t('pages.when')} text={item.when} />
-          <TextBlock title={t('pages.enquiryNote')} text={item.enquiryNote} />
-          <Gallery images={item.gallery} title={t('pages.gallery')} />
+          <BulletList title={t($ => $.pages.inclusions)} items={item.inclusions} />
+          <BulletList title={t($ => $.pages.highlights)} items={item.highlights} />
+          <BulletList title={t($ => $.pages.exclusions)} items={item.exclusions} />
+          <TextBlock title={t($ => $.pages.format)} text={item.format} />
+          <TextBlock title={t($ => $.pages.when)} text={item.when} />
+          <TextBlock title={t($ => $.pages.enquiryNote)} text={item.enquiryNote} />
+          <Gallery images={item.gallery} title={t($ => $.pages.gallery)} />
         </div>
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-card border border-gold/30 bg-surface/60 p-6">

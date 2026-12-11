@@ -1,4 +1,4 @@
-{
+const common = {
   "nav": {
     "home": "Home",
     "works": "Our Works",
@@ -323,4 +323,6 @@
     "writeToUs": "Write to us",
     "copyright": "© {{year}} {{brand}}."
   }
-}
+} as const;
+
+export default common;

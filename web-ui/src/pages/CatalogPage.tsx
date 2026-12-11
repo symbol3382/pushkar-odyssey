@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { useAppTranslation } from '../i18n/useAppTranslation';
 import { catalogById, type CatalogId } from '../content/catalogs';
 import { EmptyCatalog, QueryStatus } from '../components/QueryStatus';
 import { PackageCard } from '../components/PackageCard';
@@ -12,7 +12,7 @@ import {
 } from '../hooks/useLocalizedContent';
 
 export function CatalogPage({ catalogId }: { catalogId: CatalogId }) {
-  const { t } = useTranslation('common');
+  const { t } = useAppTranslation('common');
   const catalog = catalogById(catalogId);
   const site = useLocalizedSite();
   const listing = useLocalizedCatalog(catalogId);
@@ -23,7 +23,7 @@ export function CatalogPage({ catalogId }: { catalogId: CatalogId }) {
     if (kind === 'souvenir') return item.groupKey !== 'property';
     return true;
   });
-  const brand = site.data?.brandName ?? t('site.brandName', { ns: 'content' });
+  const brand = site.data?.brandName ?? t($ => $.site.brandName, { ns: 'content' });
   const title = t(catalog.copy.title);
   const subtitle = t(catalog.copy.subtitle);
   const categoryPage = useLocalizedCategoryPage(catalogId, title);
@@ -76,9 +76,9 @@ export function CatalogPage({ catalogId }: { catalogId: CatalogId }) {
             </div>
           )}
           <p className="mt-10 text-center text-sm text-cream-muted">
-            {t('actions.lookingCustom')}{' '}
+            {t($ => $.actions.lookingCustom)}{' '}
             <Link to="/contact" className="font-medium text-gold hover:underline">
-              {t('actions.messageUs')}
+              {t($ => $.actions.messageUs)}
             </Link>
           </p>
         </div>

@@ -1,22 +1,22 @@
 import { motion } from 'framer-motion';
-import { useTranslation } from 'react-i18next';
+import { useAppTranslation } from '../i18n/useAppTranslation';
 import { PageHero } from '../components/PageHero';
 import { EmptyCatalog, QueryStatus } from '../components/QueryStatus';
 import { Seo } from '../components/Seo';
 import { useLocalizedHistory, useLocalizedSite } from '../hooks/useLocalizedContent';
 
 export function HistoryPage() {
-  const { t } = useTranslation(['common', 'content']);
+  const { t } = useAppTranslation(['common', 'content']);
   const site = useLocalizedSite();
   const history = useLocalizedHistory();
   const page = history.data;
-  const brand = site.data?.brandName ?? t('site.brandName', { ns: 'content' });
+  const brand = site.data?.brandName ?? t($ => $.site.brandName, { ns: 'content' });
 
   return (
     <>
       <Seo
-        title={`${page?.intro.title ?? t('nav.history')} · ${brand}`}
-        description={page?.intro.subtitle ?? t('pages.historyEyebrow')}
+        title={`${page?.intro.title ?? t($ => $.nav.history)} · ${brand}`}
+        description={page?.intro.subtitle ?? t($ => $.pages.historyEyebrow)}
         path="/history"
         image={page?.heroImage}
       />
@@ -24,7 +24,7 @@ export function HistoryPage() {
         {page ? (
           <>
             <PageHero
-              eyebrow={t('pages.historyEyebrow')}
+              eyebrow={t($ => $.pages.historyEyebrow)}
               title={page.intro.title}
               subtitle={page.intro.subtitle}
               image={page.heroImage}
@@ -32,7 +32,7 @@ export function HistoryPage() {
             />
             <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
               {page.blocks.length === 0 ? (
-                <EmptyCatalog message={t('pages.emptyHistory')} />
+                <EmptyCatalog message={t($ => $.pages.emptyHistory)} />
               ) : (
                 <ol className="relative space-y-0 border-l border-gold/40 pl-8">
                   {page.blocks.map((block, i) => (
@@ -59,7 +59,7 @@ export function HistoryPage() {
             </div>
           </>
         ) : (
-          <EmptyCatalog message={t('pages.emptyHistory')} />
+          <EmptyCatalog message={t($ => $.pages.emptyHistory)} />
         )}
       </QueryStatus>
     </>

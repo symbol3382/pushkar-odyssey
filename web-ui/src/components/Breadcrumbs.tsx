@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { useAppTranslation } from '../i18n/useAppTranslation';
 
 export function Breadcrumbs({ items }: { items: { label: string; to?: string }[] }) {
-  const { t } = useTranslation('common');
+  const { t } = useAppTranslation('common');
   return (
-    <nav aria-label={t('pages.breadcrumb')} className="mx-auto max-w-page px-4 pt-6 sm:px-6 lg:px-8">
+    <nav aria-label={t($ => $.pages.breadcrumb)} className="mx-auto max-w-page px-4 pt-6 sm:px-6 lg:px-8">
       <ol className="flex flex-wrap items-center gap-2 text-sm text-cream-muted">
         {items.map((item, index) => {
           const last = index === items.length - 1;

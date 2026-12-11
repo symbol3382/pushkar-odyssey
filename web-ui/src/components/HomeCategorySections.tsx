@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useTranslation } from 'react-i18next';
+import { useAppTranslation } from '../i18n/useAppTranslation';
 import { HiMiniArrowRight } from 'react-icons/hi2';
 import { catalogs, type Catalog } from '../content/catalogs';
 import type { CardView } from '../content/views';
@@ -22,7 +22,7 @@ export function HomeCategorySections({ featured }: { featured: FeaturedMap }) {
 }
 
 function CategoryPanel({ catalog, items }: { catalog: Catalog; items: CardView[] }) {
-  const { t } = useTranslation('common');
+  const { t } = useAppTranslation('common');
   const preview = items.slice(0, catalog.homeLayout === 'celebration' ? 4 : 3);
 
   if (catalog.homeLayout === 'sacred') {
@@ -79,7 +79,7 @@ function CategoryPanel({ catalog, items }: { catalog: Catalog; items: CardView[]
             {(preview.length > 0 ? preview : placeholderCards(3)).map((item, index) => (
               <PreviewLink key={item.slug} item={item} catalog={catalog}>
                 <p className="text-[11px] font-semibold tracking-[0.22em] text-gold uppercase">
-                  {item.meta ?? t('home.journeyStep', { step: index + 1 })}
+                  {item.meta ?? t($ => $.home.journeyStep, { step: index + 1 })}
                 </p>
                 <p className="mt-3 font-display text-2xl text-cream">{item.title}</p>
                 <p className="mt-2 text-sm text-cream-muted">{item.summary}</p>
@@ -147,7 +147,7 @@ function Intro({
   buttonClass?: string;
   showButton?: boolean;
 }) {
-  const { t } = useTranslation('common');
+  const { t } = useAppTranslation('common');
   return (
     <motion.div
       className={className}
