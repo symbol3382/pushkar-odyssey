@@ -111,14 +111,11 @@ export function Header() {
             </AnimatePresence>
           </div>
           <NavLink to="/tours" className={({ isActive }) => pill(isActive)}>
-            {t($ => $.nav.stays)}
+            {t($ => $.nav.tours)}
           </NavLink>
           <NavLink to="/best-sellers" className={({ isActive }) => pill(isActive)}>
             {t($ => $.nav.shop)}
           </NavLink>
-          <Link to="/tours" className={pill(false)}>
-            {t($ => $.nav.packages)}
-          </Link>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -148,9 +145,8 @@ export function Header() {
               {[
                 { labelKey: messageKey(($) => $.nav.home), to: '/' },
                 ...experiences,
-                { labelKey: messageKey(($) => $.nav.stays), to: '/tours' },
+                { labelKey: messageKey(($) => $.nav.tours), to: '/tours' },
                 { labelKey: messageKey(($) => $.nav.shop), to: '/best-sellers' },
-                { labelKey: messageKey(($) => $.nav.packages), to: '/tours' },
                 ...more,
               ].map((item) => (
                 <NavLink
